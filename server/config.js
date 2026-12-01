@@ -38,6 +38,17 @@ export function requireSecret(name, value, m) {
   if (m === 'production' && String(value).length < 32) throw new Error(`Secret ${name} is too short: use at least 32 random characters (e.g. 64 hex digits).`);
   return value;
 }
+/** Origins of the Android app (Capacitor WebView: androidScheme http or https, iOS capacitor://).
+ *  Allowed by default in sandbox mode only. */
+export const APP_ORIGINS = ['http://localhost', 'https://localhost', 'capacitor://localhost'];
+/** Cross-origin callers allowed to use the customer API (CORS). ALLOWED_ORIGINS (comma list) wins
+ *  when set, also when empty ("" = same origin only); otherwise the app origins in sandbox mode and
+ *  none in production. A wildcard is never accepted: only exact scheme://host[:port] origins. */
+export function allowedOrigins(value, m) {
+  if (value === undefined) return m === 'sandbox' ? [...APP_ORIGINS] : [];
+  return [...new Set(String(value).split(',').map(s => s.trim().replace(/\/+$/, '').toLowerCase())
+    .filter(s => /^[a-z][a-z0-9+.-]*:\/\/[^/*\s,]+$/.test(s)))];
+}
 const fail = e => { console.error(`[config] ${e.message}`); process.exit(1); };
 let mode;
 try { mode = resolveMode(); } catch (e) { fail(e); }
@@ -55,6 +66,9 @@ export const config = {
   // address from X-Forwarded-For (first entry) instead of the proxy's socket address. Off by default:
   // without a proxy that overwrites the header, clients could choose their own address (audit P4).
   trustProxy: ['1', 'true', 'yes'].includes(String(env.TRUST_PROXY || '').toLowerCase()),
+  // CORS for the Android app, whose page is served from the APK (http://localhost), not from here.
+  // No cookies are used (bearer tokens), so no credentials are allowed either.
+  allowedOrigins: allowedOrigins(env.ALLOWED_ORIGINS, mode),
   dbFile: env.DB_FILE || join(DATA_DIR, 'bank.sqlite'),
   currency: 'PHP',
   secrets: {

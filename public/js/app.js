@@ -3,6 +3,7 @@
 // authorization sheet, session idle lock, pull-to-refresh and network recovery.
 import { $, $$, icon, esc, toast, il, bnavHtml, statusInner, keypad, loadKitAssets, skRows, NAV } from './kit.js';
 import { api, ApiError, tokens, deviceId, deviceName, setAuthLostHandler } from './api.js';
+import { isNative, savedServer } from './server.js';
 
 export { api, ApiError, toast };
 export const S = { config: { brandName: 'Averon', sandbox: false, idleTimeoutMs: 600000, version: '' }, me: null, flow: {}, cache: {} };
@@ -557,7 +558,14 @@ export { deviceId, deviceName, tokens };
 async function boot() {
   clock(); setInterval(clock, 15000);
   await loadKitAssets();
-  try { S.config = await api.get('/api/config', { auth: false }); document.title = `${S.config.brandName} mobile bank`; } catch {}
+  // Android app on first launch: ask for the server address before anything talks to a server.
+  const firstNative = isNative() && !savedServer();
+  if (!firstNative) {
+    // In the app the server is on the network, not the page's origin: do not wait forever for it.
+    const cfg = api.get('/api/config', { auth: false });
+    cfg.catch(() => {}); // a late failure after the timeout below is not an unhandled rejection
+    try { S.config = await (isNative() ? Promise.race([cfg, new Promise((_, rej) => setTimeout(rej, 8000))]) : cfg); document.title = `${S.config.brandName} mobile bank`; } catch {}
+  }
   // Keep this list in sync with SCREENS in public/sw.js (precached for offline start; a test checks).
   await Promise.all([
     import('./screens/auth.js'), import('./screens/home.js'), import('./screens/transfer.js'), import('./screens/tx.js'),
@@ -578,10 +586,11 @@ async function boot() {
   let root = null;
   try { root = sessionStorage.getItem('lux.root'); sessionStorage.removeItem('lux.root'); } catch {}
   setIdx(root ? 0 : stateIdx() ?? 0);
-  const start = root || (!location.hash || location.hash === '#/' ? (tokens.get() ? (!S.me || S.me.status === 'active' ? '/home' : '/onboarding') : '/splash') : null);
+  const start = firstNative ? '/server?first=1' : root || (!location.hash || location.hash === '#/' ? (tokens.get() ? (!S.me || S.me.status === 'active' ? '/home' : '/onboarding') : '/splash') : null);
   history.replaceState({ i: navIdx }, '', start ? '#' + start : location.href);
   render();
 }
 boot();
 // Installable app + offline shell (public/sw.js). Service workers need HTTPS or localhost.
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+// Not in the Android app: its files ship inside the APK, and a worker could serve stale code there.
+if (!isNative() && 'serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

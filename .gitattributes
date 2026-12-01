@@ -2,3 +2,9 @@
 * text=auto eol=lf
 *.png binary
 *.sqlite* binary
+*.keystore binary
+*.jks binary
+*.jar binary
+*.apk binary
+# Windows batch files (mobile/android/gradlew.bat) need CRLF to run reliably in cmd.exe.
+*.bat text eol=crlf

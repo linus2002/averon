@@ -7,3 +7,17 @@ data/
 .claude/settings.local.json
 .env
 .env.*
+
+# Android app (mobile/): dependencies, generated web copy, build outputs. The android/ project,
+# its icons and the public test keystore ARE committed.
+mobile/node_modules/
+mobile/www/
+mobile/dist/
+mobile/android/.gradle/
+mobile/android/.idea/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/capacitor-cordova-android-plugins/build/
+mobile/android/local.properties
+*.apk
+*.aab

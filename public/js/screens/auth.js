@@ -2,8 +2,9 @@
 // unlock (kit reference screen 9), forgot password, account recovery, registration and the
 // KYC onboarding flow (contact OTP, personal, address, employment, ID, selfie & liveness,
 // PIN, biometrics, review, pending / approved / rejected).
-import { route, api, S, go, topbar, toast, signedIn, loadMe, remembered, bioKey, deviceId, deviceName, biometricPrompt, dialog, takeReturn } from '../app.js';
+import { route, api, S, go, back, topbar, toast, signedIn, loadMe, remembered, bioKey, deviceId, deviceName, biometricPrompt, dialog, takeReturn, tokens } from '../app.js';
 import { $, $$, icon, esc, il, keypad } from '../kit.js';
+import { isNative, normalizeServer, serverAddress, savedServer, saveServer, defaultServer, testServer } from '../server.js';
 
 const dev = () => ({ deviceId: deviceId(), deviceName: deviceName() });
 const brand = () => esc(S.config.brandName);
@@ -75,6 +76,63 @@ async function afterSignIn(t) {
   else go('/onboarding', { replace: true });
 }
 
+// ----- server address (Android app only) ---------------------------------------------------------
+// On the web the app always talks to the server that served it, so none of this shows there.
+const serverLink = () => isNative()
+  ? `<div style="text-align:center;margin-top:12px"><button type="button" class="btn btn-ghost btn-xs" data-go="/server" style="padding:0 4px">${icon('i-globe', 'ic ic-sm')}Server settings</button></div>`
+  : '';
+route('/server', {
+  auth: 'public', cls: 'no-nav',
+  render: ctx => {
+    const first = ctx.query.first === '1';
+    return `${first ? `<div class="stack" style="align-items:center;text-align:center;margin-top:24px">${brandMark(56)}<div style="font-size:19px;font-weight:500;margin-top:16px">Connect to your server</div><div class="faint" style="font-size:12px;margin-top:4px;max-width:280px">This test app talks to an ${brand()} server. Check the address, test it, then continue.</div></div>` : topbar('Server')}
+    <form id="f" class="stack gap-12" style="margin-top:18px" novalidate>
+      <label class="field"><span class="field-label">Server address</span><div class="input-wrap">${icon('i-globe')}<input class="input" name="server" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.10:4300" value="${esc(serverAddress())}"></div>
+        <span class="field-help">The computer running ${brand()} (npm run dev) or a hosted server. With a PC address this phone must be on the same Wi-Fi.</span></label>
+      <div id="srvResult" role="status" aria-live="polite"></div>
+      <button type="button" class="btn btn-dark btn-lg btn-block" id="srvTest" data-busy="Testing">${icon('i-refresh', 'ic ic-sm')}Test connection</button>
+      <button class="btn btn-lime btn-lg btn-block" data-busy="Checking">${first ? 'Save and continue' : 'Save'}</button>
+      ${defaultServer() ? `<div style="text-align:center"><button type="button" class="btn btn-ghost btn-xs" id="srvDefault" style="padding:0 4px">Use the default (${esc(defaultServer())})</button></div>` : ''}
+    </form>
+    <div class="alert info" style="margin-top:14px">${icon('i-info')}<div>Sandbox test build: no real money moves. Changing the server signs you out on this phone.</div></div>`;
+  },
+  mount(ctx) {
+    const first = ctx.query.first === '1';
+    const input = $('[name="server"]', ctx.el), out = $('#srvResult', ctx.el);
+    const show = (ok, title, text) => { out.innerHTML = `<div class="alert ${ok ? 'pos' : 'neg'}">${icon(ok ? 'i-check-circle' : 'i-alert')}<div><div class="alert-title">${esc(title)}</div>${esc(text)}</div></div>`; };
+    const read = () => {
+      clearErrs(ctx.el); out.innerHTML = '';
+      const url = normalizeServer(input.value);
+      if (!url) fieldErr(ctx.el, 'server', 'Enter an address like http://192.168.1.10:4300.');
+      else input.value = url;
+      return url;
+    };
+    const check = async url => {
+      try { const c = await testServer(url); show(true, 'Connected', `${c.brandName}${c.version ? ' · version ' + c.version : ''}${c.sandbox ? ' · sandbox' : ''}`); return true; }
+      catch (e) { show(false, 'Could not connect', e.message); return false; }
+    };
+    $('#srvTest', ctx.el).onclick = e => { const url = read(); if (url) busy(e.currentTarget, () => check(url)); };
+    const def = $('#srvDefault', ctx.el);
+    if (def) def.onclick = () => { input.value = defaultServer(); clearErrs(ctx.el); out.innerHTML = ''; };
+    $('#f', ctx.el).onsubmit = e => {
+      e.preventDefault();
+      const url = read(); if (!url) return;
+      busy($('button.btn-lime', e.target), async () => {
+        if (!await check(url) && !await dialog({ icon: 'i-alert', tone: 'red', title: 'Save anyway?', text: 'The app could not reach this server. You can still save it and try again later.', confirm: 'Save anyway', confirmCls: 'btn-lime', cancel: 'Edit address' })) return;
+        const changed = url !== savedServer();
+        const switched = changed && savedServer() !== null || (!savedServer() && url !== defaultServer());
+        saveServer(url);
+        // Sessions and the remembered user belong to the old server.
+        if (switched) { tokens.clear(); remembered.clear(); }
+        if (!first && !changed) { toast('Server saved', 'pos'); return back('/welcome'); }
+        // Start again so the app loads its settings (brand, sandbox, timeouts) from the new server.
+        history.replaceState(null, '', '#/splash');
+        location.reload();
+      });
+    };
+  }
+});
+
 // ----- splash & welcome ---------------------------------------------------------------------------
 route('/splash', {
   auth: 'public', cls: 'no-nav',
@@ -112,6 +170,7 @@ route('/welcome', {
         <button class="btn btn-lime btn-lg btn-block" data-go="/register">Open an account</button>
         <button class="btn btn-dark btn-lg btn-block" data-go="/login">Sign in</button>
         ${S.config.sandbox ? `<div class="faint" style="font-size:11px;margin-top:6px">Sandbox environment · no real money moves</div>` : ''}
+        ${serverLink()}
       </div></div>`;
   },
   mount(ctx) {
@@ -142,7 +201,8 @@ route('/login', {
       <button class="btn btn-lime btn-lg btn-block" data-busy="Signing in">Sign in</button>
     </form>
     ${S.config.sandbox ? `<div class="alert info" style="margin-top:14px">${icon('i-info')}<div><div class="alert-title">Sandbox demo account</div>09171234567 · Sandbox1234 · PIN 147258</div></div>` : ''}
-    <div class="faint" style="font-size:12px;text-align:center;margin-top:18px">New to ${brand()}? <a href="#/register">Open an account</a></div>`,
+    <div class="faint" style="font-size:12px;text-align:center;margin-top:18px">New to ${brand()}? <a href="#/register">Open an account</a></div>
+    ${serverLink()}`,
   mount(ctx) {
     // Entering Forgot password / Recover account from here always starts a fresh attempt (audit M6).
     $('#toForgot', ctx.el).onclick = () => { S.flow.reset = null; go('/forgot'); };

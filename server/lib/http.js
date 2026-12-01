@@ -55,6 +55,35 @@ export const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"
 };
 
+// CORS for the customer API (/api/*), for the Android app whose page origin is http://localhost.
+// Only exact origins from config.allowedOrigins (ALLOWED_ORIGINS); never "*", never credentials
+// (the app sends bearer tokens, no cookies). Everything else (rate limits, auth, security headers)
+// applies to these requests exactly as to same-origin ones.
+export const CORS_METHODS = 'GET, POST, PUT, PATCH, DELETE';
+export const CORS_HEADERS = 'content-type, authorization, idempotency-key';
+/** The request's Origin when it is allowed, else null. */
+export function corsOrigin(origin, allowed = []) {
+  if (!origin || typeof origin !== 'string') return null;
+  const o = origin.trim().toLowerCase();
+  return o !== 'null' && allowed.includes(o) ? o : null;
+}
+/** Sets the CORS headers on an API response (before it is written) and answers an OPTIONS
+ *  preflight. Returns true when the request was a preflight and has been answered. */
+export function applyCors(req, res, allowed) {
+  res.setHeader('Vary', 'Origin');
+  const origin = corsOrigin(req.headers?.origin, allowed);
+  if (origin) res.setHeader('Access-Control-Allow-Origin', origin);
+  if (req.method !== 'OPTIONS') return false;
+  if (req.headers?.origin && !origin) {
+    send(res, 403, { error: { code: 'origin_not_allowed', message: 'This origin may not call the API.' } });
+    return true;
+  }
+  res.writeHead(204, { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', Allow: 'OPTIONS, ' + CORS_METHODS,
+    ...(origin ? { 'Access-Control-Allow-Methods': CORS_METHODS, 'Access-Control-Allow-Headers': CORS_HEADERS, 'Access-Control-Max-Age': '600' } : {}) });
+  res.end();
+  return true;
+}
+
 export function send(res, status, body, headers = {}) {
   const data = body === undefined ? '' : JSON.stringify(body);
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS, ...headers });

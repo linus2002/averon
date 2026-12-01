@@ -1,5 +1,8 @@
 // API client: bearer tokens (session storage; native builds use Keychain / Keystore),
 // silent refresh-token rotation, idempotency keys, offline detection, uniform errors.
+// Paths are relative to the bank's server: apiBase() is '' on the web (same origin) and the saved
+// server address in the Android app (server.js).
+import { apiBase } from './server.js';
 export class ApiError extends Error {
   constructor(status, code, message, extra = {}) { super(message); this.status = status; this.code = code; this.extra = extra; }
 }
@@ -38,7 +41,7 @@ let refreshing = null;
 async function refresh() {
   const t = tokens.get();
   if (!t?.refreshToken) return false;
-  refreshing ??= fetch('/api/auth/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: t.refreshToken }) })
+  refreshing ??= fetch(apiBase() + '/api/auth/refresh', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ refreshToken: t.refreshToken }) })
     .then(async r => { if (!r.ok) return false; tokens.set(await r.json()); return true; })
     .catch(() => false).finally(() => setTimeout(() => { refreshing = null; }, 0));
   return refreshing;
@@ -51,7 +54,7 @@ export async function request(method, path, body, { idem, auth = true, retry = t
   if (idem) headers['idempotency-key'] = idem;
   let res;
   try {
-    res = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    res = await fetch(apiBase() + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, 'offline', navigator.onLine ? 'We could not reach the bank. Check your connection and try again.' : 'You are offline. Reconnect to continue.');
   }

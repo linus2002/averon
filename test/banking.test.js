@@ -1663,3 +1663,78 @@ test('L40: PNG app icons (192 and 512) are in the manifest, the apple-touch-icon
   assert.match(index, /rel="apple-touch-icon" href="\/img\/brand\/icon-192\.png"/);
   assert.doesNotMatch(sw, /averon-shell-v2'/, 'cache version bumped again');
 });
+
+test('CORS: the Android app origin may call the customer API; unknown origins and the back office get no CORS headers', async () => {
+  const { config, allowedOrigins, APP_ORIGINS } = await import('../server/config.js');
+  assert.deepEqual(config.allowedOrigins, APP_ORIGINS, 'sandbox default: the app origins');
+  assert.deepEqual(allowedOrigins(undefined, 'production'), [], 'production: same origin only unless set');
+  assert.deepEqual(allowedOrigins('', 'sandbox'), [], 'set but empty: none');
+  assert.deepEqual(allowedOrigins(' https://App.example.com/ ,*, http://x/path, capacitor://localhost', 'production'), ['https://app.example.com', 'capacitor://localhost'], 'exact origins only, never a wildcard');
+  const raw = (method, path, headers = {}, body) => fetch(h.base + path, { method, headers: { 'content-type': 'application/json', ...headers }, body });
+  // allowed origin: simple and authenticated requests carry the CORS headers and the security headers
+  for (const origin of APP_ORIGINS) {
+    const r = await raw('GET', '/api/config', { origin });
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('access-control-allow-origin'), origin);
+    assert.match(r.headers.get('vary') || '', /Origin/);
+    assert.equal(r.headers.get('access-control-allow-credentials'), null, 'no credentials');
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  }
+  const me = await raw('GET', '/api/me', { origin: 'http://localhost', authorization: 'Bearer ' + alex });
+  assert.equal(me.status, 200);
+  assert.equal(me.headers.get('access-control-allow-origin'), 'http://localhost');
+  const denied = await raw('GET', '/api/me', { origin: 'http://localhost' });
+  assert.equal(denied.status, 401, 'CORS never replaces authentication');
+  assert.equal(denied.headers.get('access-control-allow-origin'), 'http://localhost', 'errors are readable by the app');
+  // unknown origin: no CORS headers (the browser blocks the read)
+  const evil = await raw('GET', '/api/config', { origin: 'https://evil.example' });
+  assert.equal(evil.headers.get('access-control-allow-origin'), null);
+  assert.match(evil.headers.get('vary') || '', /Origin/);
+  // preflight
+  const pre = await raw('OPTIONS', '/api/transfers', { origin: 'http://localhost', 'access-control-request-method': 'POST', 'access-control-request-headers': 'authorization, content-type, idempotency-key' });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('access-control-allow-origin'), 'http://localhost');
+  for (const m of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']) assert.ok(pre.headers.get('access-control-allow-methods').split(/, */).includes(m), m);
+  for (const x of ['content-type', 'authorization', 'idempotency-key']) assert.match(pre.headers.get('access-control-allow-headers'), new RegExp(x));
+  assert.equal(pre.headers.get('x-frame-options'), 'DENY', 'security headers on the preflight too');
+  const preEvil = await raw('OPTIONS', '/api/transfers', { origin: 'https://evil.example', 'access-control-request-method': 'POST' });
+  assert.equal(preEvil.status, 403);
+  assert.equal(preEvil.headers.get('access-control-allow-origin'), null);
+  assert.equal(preEvil.headers.get('access-control-allow-methods'), null);
+  // the back office and the static app are not opened to other origins
+  const adm = await raw('OPTIONS', '/admin/api/me', { origin: 'http://localhost', 'access-control-request-method': 'GET' });
+  assert.equal(adm.headers.get('access-control-allow-origin'), null);
+  const page = await raw('GET', '/', { origin: 'http://localhost' });
+  assert.equal(page.headers.get('access-control-allow-origin'), null);
+  // rate limits still apply to cross-origin calls (and the 429 stays readable by the app)
+  const { rateLimit } = await import('../server/lib/http.js');
+  const lim = rateLimit('cors-test', 1, 60e3), ctx = { ip: 'cors' };
+  for (let i = 0; i < 100; i++) lim(ctx); // RATE_LIMIT_SCALE=100 in tests
+  assert.throws(() => lim(ctx), /Too many requests/);
+});
+
+test('Android app: API calls go through apiBase(); the web build keeps same-origin paths and the service worker is web-only', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const pub = new URL('../public/', import.meta.url);
+  const read = p => readFileSync(new URL(p, pub), 'utf8');
+  const api = read('js/api.js');
+  assert.match(api, /fetch\(apiBase\(\) \+ path/);
+  assert.match(api, /fetch\(apiBase\(\) \+ '\/api\/auth\/refresh'/);
+  assert.match(read('js/native-config.js'), /export const DEFAULT_SERVER = '';/, 'the committed web copy has no server address');
+  // no other screen talks to the server with a bare relative /api path
+  for (const f of readdirSync(new URL('js/screens/', pub))) assert.doesNotMatch(read('js/screens/' + f), /fetch\(['`]\/api|window\.open\(['`]\/api|href="\/api/, f);
+  assert.match(read('js/app.js'), /if \(!isNative\(\) && 'serviceWorker' in navigator\)/);
+  // apiBase() is '' on the web (no Capacitor bridge) whatever is saved
+  globalThis.localStorage = { getItem: () => 'http://10.0.0.5:4300', setItem() {} };
+  globalThis.window = {};
+  try {
+    const s = await import('../public/js/server.js');
+    assert.equal(s.isNative(), false);
+    assert.equal(s.apiBase(), '');
+    window.Capacitor = { isNativePlatform: () => true };
+    assert.equal(s.apiBase(), 'http://10.0.0.5:4300');
+    assert.equal(s.normalizeServer(' 192.168.1.10:4300/app '), 'http://192.168.1.10:4300');
+    assert.equal(s.normalizeServer('https://bank.example.com/'), 'https://bank.example.com');
+    for (const bad of ['', 'javascript:alert(1)', 'ftp://x', 'http://user:pw@x', 'http://']) assert.equal(s.normalizeServer(bad), null, bad);
+  } finally { delete globalThis.localStorage; delete globalThis.window; }
+});

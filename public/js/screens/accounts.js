@@ -2,6 +2,7 @@
 // monthly statements with CSV / printable (PDF) download.
 import { route, api, topbar, sheet, dialog, authorize, toast } from '../app.js';
 import { $, icon, esc, peso, balHtml, amtText, tparts, emptyState, copy } from '../kit.js';
+import { apiBase, isNative } from '../server.js';
 
 const TYPE = { checking: ['Checking', 'tag-info', 'i-bank', 'blue'], savings: ['Savings', 'tag-lime', 'i-target', 'lime'], goal: ['Goal', 'tag-lime', 'i-target', 'lime'] };
 const STATUS = { active: ['Active', 'tag-pos'], frozen: ['Frozen', 'tag-neg'], restricted: ['Restricted', 'tag-warn'], closing: ['Closing', 'tag-warn'], closed: ['Closed', 'tag-neu'] };
@@ -202,11 +203,15 @@ route('/accounts/:id/statements/:y/:m', {
     const { id, y, m } = ctx.params;
     const dl = async (format, btn) => {
       // Open the tab synchronously (inside the click) so popup blockers allow it, then point it at the one-time URL.
-      const w = format === 'html' ? window.open('', '_blank') : null;
+      // In the Android app the one-time URL is on the bank's server and opens in the phone's browser.
+      const native = isNative();
+      const w = format === 'html' && !native ? window.open('', '_blank') : null;
       btn.disabled = true;
       try {
-        const { url } = await api.post(`/api/accounts/${encodeURIComponent(id)}/statements/${+y}/${+m}/download`, { format });
-        if (format === 'html') { if (w) w.location.href = url; else window.open(url, '_blank'); }
+        const { url: path } = await api.post(`/api/accounts/${encodeURIComponent(id)}/statements/${+y}/${+m}/download`, { format });
+        const url = apiBase() + path;
+        if (native) window.open(url, '_blank');
+        else if (format === 'html') { if (w) w.location.href = url; else window.open(url, '_blank'); }
         else { const a = document.createElement('a'); a.href = url; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }
         toast(format === 'csv' ? 'Statement downloaded' : 'Statement opened', 'pos');
       } catch (e) { if (w) w.close(); toast(e.message, 'neg'); }

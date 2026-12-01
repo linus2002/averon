@@ -59,6 +59,97 @@ npm run seed
 
 (`npm run seed` wipes and re-creates the sandbox database; sandbox mode only.)
 
+### Cross-origin access (`ALLOWED_ORIGINS`)
+
+The Android app's page is bundled in the APK (origin `http://localhost`), so it calls the customer API
+cross-origin. `ALLOWED_ORIGINS` is a comma list of exact origins allowed to do that (CORS, no wildcard, no
+credentials). Unset: `http://localhost`, `https://localhost`, `capacitor://localhost` in sandbox mode, none
+(same origin only) in production. Set it to an empty value to allow none. See `docs/SECURITY.md`.
+
+## Android test build (APK)
+
+`mobile/` wraps the same web app (`public/`) in an Android app with [Capacitor](https://capacitorjs.com).
+It is a **sandbox test build** (no real money), signed with a public test key (`mobile/signing/`).
+
+### Install on a phone
+
+1. Open the repository's **Releases** page on GitHub on the phone and open **Test build** (a pre-release,
+   rebuilt on every push to `main` that changes `public/` or `mobile/`).
+2. Download **`averon-test.apk`**. When Android asks, allow your browser to **Install unknown apps**
+   (Settings → Apps → Special app access → Install unknown apps → your browser → Allow).
+3. Open the APK and install. Later test builds install over this one (same key, higher version);
+   your saved server address stays.
+
+### Server address
+
+In a browser the app talks to the server that served it. The Android app has no server of its own: on first
+launch it shows **Connect to your server**, prefilled with the default the APK was built with
+(`http://192.168.1.10:4300` unless the repository variable `AVERON_SERVER_URL` says otherwise). Tap
+**Test connection** (it calls `GET /api/config` and shows the bank name and version, or what went wrong), then
+**Save and continue**. Change it later under **Server settings** on the Welcome and Sign in screens, or
+Profile → About → Server settings. Changing the server signs you out on that phone.
+
+To use your PC as the server:
+
+- Run `npm run dev` on the PC and use the PC's Wi-Fi address (`ipconfig` → IPv4 Address) with port 4300.
+- The phone must be on the **same Wi-Fi** as the PC.
+- **Windows Firewall:** the first time Node.js listens, allow it on **Private networks**. If the phone
+  still cannot connect, allow the port in an admin PowerShell:
+
+  ```powershell
+  New-NetFirewallRule -DisplayName "Averon dev server" -Direction Inbound -Protocol TCP -LocalPort 4300 -Action Allow -Profile Private
+  ```
+
+  and make sure the Wi-Fi network is set to *Private* (Settings → Network & internet → Wi-Fi → your network).
+
+### Build the APK locally (Windows)
+
+Needs Node.js 22+, Android Studio (its bundled JDK 21) and the Android SDK. In PowerShell:
+
+```powershell
+cd mobile
+npm ci
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:AVERON_SERVER_URL = "http://192.168.1.10:4300"   # optional: default server inside the app
+npm run build:apk
+```
+
+`npm run build:apk` copies `public/` to `mobile/www/` (without the back office) and writes the default server
+into `www/js/native-config.js`, runs `npx cap sync android` and `gradlew assembleRelease`, and writes
+**`mobile/dist/averon-test.apk`** with its SHA-256. The same steps by hand:
+
+```powershell
+cd mobile
+node scripts/prepare-web.mjs
+npx cap sync android
+cd android
+.\gradlew.bat assembleRelease
+```
+
+(output: `mobile/android/app/build/outputs/apk/release/app-release.apk`). After changing anything in
+`public/`, run the build again: the APK carries its own copy of the web app. Launcher icons are generated
+from `public/img/brand/icon.svg` with `node scripts/render-icons.mjs` (headless Chrome) and committed.
+
+### Point it at a hosted server later
+
+- For everyone: set the repository variable **`AVERON_SERVER_URL`** (GitHub → Settings → Secrets and
+  variables → Actions → Variables), e.g. `https://bank.example.com`, and run the **Android test build**
+  workflow again. New installs default to it; existing installs keep their saved address until changed.
+- On one phone: Server settings → type the address → Test connection → Save.
+- The hosted server must allow the app's origin: in production mode set `ALLOWED_ORIGINS=http://localhost`.
+  Use HTTPS for anything beyond local testing.
+
+### GitHub workflow
+
+`.github/workflows/android-test-build.yml` runs on pushes to `main` that touch `public/**`, `mobile/**` or the
+workflow, and on demand (Actions → Android test build → Run workflow). It builds a release APK
+(versionCode = run number, versionName `0.1.<run>`), signs it with the test key, or with your own key when the
+secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and
+`ANDROID_KEY_PASSWORD` exist (see `mobile/signing/README.md`), and replaces the **Test build** pre-release
+(tag `test-build`) with the new `averon-test.apk` and its SHA-256.
+
+
 ## Where things are
 
 | Path | Contents |
@@ -72,4 +163,5 @@ npm run seed
 | `public/admin.html`, `public/js/admin.js` | Back-office console for staff, served at `/admin` |
 | `server/db/schema.sql` | Normalized schema with constraints and immutability triggers |
 | `test/` | Automated tests (ledger, idempotency, limits, auth, reversals, interest, QR, cards, concurrency, maker-checker) |
+| `mobile/` | Android app (Capacitor wrapper around `public/`): `android/` project, icons, test signing key, build scripts |
 | `docs/` | Design system, screen inventory, architecture + ERD, API, security, sandbox guide, checklist |

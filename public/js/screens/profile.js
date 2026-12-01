@@ -2,6 +2,7 @@
 // (biometrics, password, PIN, devices, sessions), limits, privacy, help, support, legal pages.
 import { route, api, S, topbar, sheet, dialog, authorize, toast, signOut, loadMe, bioKey, go, back, tokens } from '../app.js';
 import { $, $$, icon, esc, peso, initials, meta, keypad, emptyState, txRow, il, copy } from '../kit.js';
+import { isNative, serverAddress } from '../server.js';
 
 // ----- shared helpers ----------------------------------------------------------------------------
 const brand = () => S.config.brandName || 'Averon';
@@ -63,6 +64,10 @@ route('/profile', {
         ${linkRow('/legal/terms', 'i-receipt', '', 'Terms and conditions')}
         ${linkRow('/legal/privacy', 'i-receipt', '', 'Privacy policy')}
       </div>
+      ${isNative() ? `${sec('About')}
+      <div class="group-list">
+        ${linkRow('/server', 'i-globe', '', 'Server settings', esc(serverAddress() || 'Not set'))}
+      </div>` : ''}
       <div class="group-list" style="margin-top:18px">
         <button class="setting" id="signOut" style="width:100%;text-align:left;color:inherit;cursor:pointer"><span class="tile red">${icon('i-logout')}</span><div style="flex:1"><div class="t" style="color:var(--red-400)">Sign out</div></div></button>
         <button class="setting" id="forget" style="width:100%;text-align:left;color:inherit;cursor:pointer"><span class="tile red">${icon('i-delete')}</span><div style="flex:1"><div class="t" style="color:var(--red-400)">Sign out and forget this device</div><div class="s">Removes quick unlock and biometrics here</div></div></button>

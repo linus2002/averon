@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { config, ROOT } from './config.js';
 import { open } from './db/index.js';
-import { send, readJson, serveStatic, clientIp, SECURITY_HEADERS } from './lib/http.js';
+import { send, readJson, serveStatic, clientIp, applyCors, SECURITY_HEADERS } from './lib/http.js';
 import { AppError } from './lib/util.js';
 import { ensureSystemAccounts } from './engines/ledger.js';
 import { log } from './engines/audit.js';
@@ -27,6 +27,8 @@ export async function handle(req, res) {
       if (req.method === 'GET' && !path.includes('.')) { req.url = '/'; if (serveStatic(PUBLIC, req, res)) return; }
       return send(res, 404, { error: { code: 'not_found', message: 'Not found.' } });
     }
+    // The Android app calls the customer API cross-origin (never the back office): CORS + preflight.
+    if (path.startsWith('/api/') && applyCors(req, res, config.allowedOrigins)) return;
     const m = r.match(req.method, path) || admin.match(req.method, path);
     if (!m) return send(res, 404, { error: { code: 'not_found', message: 'Endpoint not found.' } });
     const ctx = { req, res, params: m.params, query: Object.fromEntries(url.searchParams), ip: clientIp(req, config.trustProxy), body: {} };

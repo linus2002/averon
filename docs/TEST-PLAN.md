@@ -197,3 +197,24 @@ Use two browsers (or a normal and a private window) to be Linus and Maya at the 
 | 12.2 | `node server/index.js` with no `APP_MODE` | Refuses to start and says how to set the mode |
 | 12.3 | `APP_MODE=production` without `PIN_PEPPER` / `CARD_DATA_KEY` / `TOKEN_KEY` | Refuses to start, naming the missing secret |
 | 12.4 | Production mode with secrets: sign-in screen, forgot password, `POST /api/sandbox/incoming` | No demo sign-in box, no code in replies, 404 |
+
+## 13. Android app (test APK)
+Needs: the PC running `npm run dev`, the phone on the same Wi-Fi, Node.js allowed through Windows Firewall
+(README → Android test build). Install `averon-test.apk` from the **Test build** pre-release on GitHub.
+
+| # | Do this | Expect |
+|---|---|---|
+| 13.1 | Download `averon-test.apk` on the phone, allow **Install unknown apps** for the browser, install | Installs as "Averon" with the green "A" icon (round / squircle on newer phones, no white edge) |
+| 13.2 | Open it the first time | Dark launch screen, then **Connect to your server** prefilled with the build default (e.g. `http://192.168.1.10:4300`); no Back button |
+| 13.3 | Tap **Test connection** with the PC server running | Green "Connected · Averon · version … · sandbox" |
+| 13.4 | Change the address to a wrong one (e.g. port 4399) and test | Red "Could not connect" with a plain explanation (address, server running, same Wi-Fi, firewall); **Save** asks "Save anyway?" |
+| 13.5 | Put the right address back, **Save and continue** | Splash, then the Welcome carousel; "Sandbox environment" note shows (settings came from the server) |
+| 13.6 | Welcome and Sign in screens | A small **Server settings** link at the bottom (it is not there in a browser) |
+| 13.7 | Sign in with `09171234567` / `Sandbox1234` (new-device code is shown on screen) | Home with balances; the status bar is dark with light icons, nothing hidden under it or the gesture bar |
+| 13.8 | Send ₱1.00 to `09179876543`, confirm with PIN `147258` | Success screen; the payment shows in Activity, also in the web app on the PC for the same customer |
+| 13.9 | Scan to pay (QR) | Android asks for camera permission once; after **Allow** the camera preview shows and a QR Ph code is read. **Don't allow** → a clear message, the rest of the app works |
+| 13.10 | Activity / account → statement → PDF or CSV | Opens in the phone's browser from the server address |
+| 13.11 | Profile → About → **Server settings** | Shows the saved address; changing it signs you out and starts again at the splash |
+| 13.12 | Stop the PC server, pull to refresh | Offline / "could not reach the bank" state, no crash; start the server again and retry works |
+| 13.13 | Install a newer test build over this one (next release) | Installs without uninstalling ("Update"); the saved server address is kept (Android Settings → Apps → Averon shows the new version 0.1.<n>) |
+| 13.14 | In a desktop browser on http://localhost:4300 | No Server settings anywhere; everything works exactly as before |

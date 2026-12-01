@@ -1,0 +1,125 @@
+# Builds the Android test APK (Capacitor wrapper in mobile/) and publishes it as the "Test build"
+# pre-release (tag test-build), replacing the previous one. Sandbox app, test signing key.
+name: Android test build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'mobile/**'
+      - '.github/workflows/android-test-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-test-build
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Default server inside the app; set the repository variable AVERON_SERVER_URL to change it.
+      AVERON_SERVER_URL: ${{ vars.AVERON_SERVER_URL || 'http://192.168.1.10:4300' }}
+      # versionCode (versionName 0.1.<n>): grows with every run, so each build installs over the last.
+      AVERON_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      # Capacitor 9 / Android Gradle Plugin 9 need JDK 21.
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Android SDK packages
+        run: |
+          # The runner ships the SDK (ANDROID_HOME); add the platform / build tools this project uses.
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "platforms;android-37.0" "build-tools;36.0.0" "build-tools;37.0.0" > /dev/null
+
+      - name: Install Capacitor
+        working-directory: mobile
+        run: npm ci
+
+      - name: Copy the web app and sync the Android project
+        working-directory: mobile
+        run: |
+          node scripts/prepare-web.mjs
+          npx cap sync android
+
+      - name: Signing key (private key from secrets, else the public test key)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            {
+              echo "AVERON_KEYSTORE=$RUNNER_TEMP/release.keystore"
+              echo "AVERON_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "AVERON_KEY_ALIAS=$KEY_ALIAS"
+              echo "AVERON_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Signing with the key from repository secrets."
+          else
+            echo "Signing with the public TEST key (mobile/signing/averon-test.keystore)."
+          fi
+
+      - name: Build release APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Rename, verify and checksum
+        id: apk
+        run: |
+          mkdir -p mobile/dist
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk mobile/dist/averon-test.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs mobile/dist/averon-test.apk
+          (cd mobile/dist && sha256sum averon-test.apk > averon-test.apk.sha256)
+          echo "sha256=$(cut -d' ' -f1 mobile/dist/averon-test.apk.sha256)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: averon-test-apk
+          path: mobile/dist/
+          retention-days: 14
+
+      - name: Publish the "Test build" pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA256: ${{ steps.apk.outputs.sha256 }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          WHEN="$(date -u '+%Y-%m-%d %H:%M UTC')"
+          cat > "$RUNNER_TEMP/notes.md" <<NOTES
+          Test build of ${SHORT_SHA} (${WHEN}), version 0.1.${AVERON_VERSION_CODE}.
+
+          For testing only (sandbox, no real money): install with "Install unknown apps". Later test builds install over this one.
+
+          The app connects to ${AVERON_SERVER_URL} by default; change it under Server settings on the sign-in screen. Your PC must be running \`npm run dev\` and the phone must be on the same Wi-Fi when using a PC address.
+
+          SHA-256 of averon-test.apk: \`${SHA256}\`
+          NOTES
+          gh release delete test-build --cleanup-tag -y || true
+          # Give GitHub a moment to drop the old tag before it is created again.
+          sleep 5
+          gh release create test-build mobile/dist/averon-test.apk mobile/dist/averon-test.apk.sha256 \
+            --prerelease --title "Test build" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md"
