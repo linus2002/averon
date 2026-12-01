@@ -190,7 +190,7 @@ const login = async () => {
     <label class="field"><span class="field-label">Password</span><input class="input" name="password" type="password" autocomplete="current-password" required></label>
     <p class="field-help" id="loginErr" role="alert" style="color:var(--red-400);margin:0" hidden></p>
     <button class="btn btn-lime btn-block">Sign in</button>
-    ${cfg.sandbox === true ? '<p class="field-help" style="margin:0">Sandbox: maker@bank.test, checker@bank.test or admin@bank.test with password AdminSandbox123.</p>' : ''}
+    ${cfg.sandbox === true && cfg.demoStaffPassword !== false ? '<p class="field-help" style="margin:0">Sandbox: maker@bank.test, checker@bank.test or admin@bank.test with password AdminSandbox123.</p>' : ''}
   </form></div>`;
 };
 login.mount = main => {

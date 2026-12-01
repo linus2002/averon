@@ -1738,3 +1738,13 @@ test('Android app: API calls go through apiBase(); the web build keeps same-orig
     for (const bad of ['', 'javascript:alert(1)', 'ftp://x', 'http://user:pw@x', 'http://']) assert.equal(s.normalizeServer(bad), null, bad);
   } finally { delete globalThis.localStorage; delete globalThis.window; }
 });
+
+test('hosted sandbox: SANDBOX_STAFF_PASSWORD validation and the demo-password flag', async () => {
+  const { staffPassword } = await import('../server/config.js');
+  assert.equal(staffPassword(undefined), null);
+  assert.equal(staffPassword('  '), null);
+  assert.throws(() => staffPassword('short'), /at least 12/);
+  assert.equal(staffPassword('Private-Staff-Pass'), 'Private-Staff-Pass');
+  const cfg = (await h.call('GET', '/api/config')).body;
+  assert.equal(cfg.demoStaffPassword, true, 'local sandbox without the variable keeps the demo staff password');
+});

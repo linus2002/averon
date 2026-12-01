@@ -12,6 +12,8 @@ import { setBudget } from './engines/reports.js';
 import { createLedgerAccount } from './engines/ledger.js';
 import { config } from './config.js';
 
+// Hosted sandboxes set SANDBOX_STAFF_PASSWORD so the back office isn't open with the published password.
+const STAFF_PASSWORD = config.staffPassword || 'AdminSandbox123';
 export const DEMO = { identifier: '09171234567', email: 'linus.aurin@example.test', password: 'Sandbox1234', pin: '147258', second: { identifier: '09179876543', password: 'Sandbox1234', pin: '258369' } };
 
 const BILLERS = [
@@ -49,9 +51,9 @@ function makeUser({ mobile, email, password, pin, first, last, birth, city, idMa
 export function seed() {
   for (const b of BILLERS) insert('billers', { id: id('bl_'), code: b[0], name: b[1], category: b[2], reference_label: b[3], reference_pattern: b[4], reference_hint: b[5], fee_minor: b[6], active: 1 });
   for (const m of MERCHANTS) insert('merchants', { id: id('mc_'), name: m[0], city: m[1], mcc: m[2], category: m[3], account_ref: m[4], ledger_account_id: createLedgerAccount('MERCH:' + m[4], m[0]) });
-  insert('admin_users', { id: id('ad_'), email: 'maker@bank.test', password_hash: hashSecret('AdminSandbox123'), role: 'maker', created_at: now() });
-  insert('admin_users', { id: id('ad_'), email: 'checker@bank.test', password_hash: hashSecret('AdminSandbox123'), role: 'checker', created_at: now() });
-  insert('admin_users', { id: id('ad_'), email: 'admin@bank.test', password_hash: hashSecret('AdminSandbox123'), role: 'superadmin', created_at: now() });
+  insert('admin_users', { id: id('ad_'), email: 'maker@bank.test', password_hash: hashSecret(STAFF_PASSWORD), role: 'maker', created_at: now() });
+  insert('admin_users', { id: id('ad_'), email: 'checker@bank.test', password_hash: hashSecret(STAFF_PASSWORD), role: 'checker', created_at: now() });
+  insert('admin_users', { id: id('ad_'), email: 'admin@bank.test', password_hash: hashSecret(STAFF_PASSWORD), role: 'superadmin', created_at: now() });
 
   const T0 = now();
   const day = 864e5;

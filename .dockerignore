@@ -1,0 +1,15 @@
+# Only package.json, server/ and public/ go into the image (see Dockerfile).
+data
+node_modules
+mobile
+test
+docs
+design
+scripts
+.git
+.github
+.claude
+*.md
+*.sqlite*
+.env
+.env.*

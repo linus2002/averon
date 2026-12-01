@@ -68,7 +68,7 @@ const limiter = {
 };
 
 // ----- public ---------------------------------------------------------------------------
-r.get('/api/config', () => ({ brandName: config.brandName, sandbox: config.sandbox, currency: 'PHP', idleTimeoutMs: config.session.idleTimeoutMs, version: config.version }));
+r.get('/api/config', () => ({ brandName: config.brandName, sandbox: config.sandbox, currency: 'PHP', idleTimeoutMs: config.session.idleTimeoutMs, version: config.version, demoStaffPassword: config.sandbox && !config.staffPassword }));
 
 // ----- auth -------------------------------------------------------------------------------
 r.post('/api/auth/register', limiter.auth, ctx => {

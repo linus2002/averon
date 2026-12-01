@@ -150,6 +150,31 @@ secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALI
 (tag `test-build`) with the new `averon-test.apk` and its SHA-256.
 
 
+## Hosted test server (so the APK works anywhere)
+
+The phone app needs a server it can reach. On your PC that only works on the same Wi-Fi; a hosted
+server works on mobile data and any network. The repo ships a `Dockerfile` (Node 24, only `package.json`,
+`server/` and `public/` go into the image) and a `railway.json`, so any Docker host works; Railway is the
+simplest because it deploys from this GitHub repo and supports a persistent volume.
+
+**Railway (about US$5/month after the trial credit):**
+1. Sign in at https://railway.com with GitHub → **New Project** → **Deploy from GitHub repo** →
+   `linus2002/averon`. It builds from the `Dockerfile` automatically.
+2. In the service: **Variables** → add `SANDBOX_STAFF_PASSWORD` = a private password (12+ characters).
+   The other settings come from the Dockerfile (`APP_MODE=sandbox`, `DATA_DIR=/data`, `PORT=8080`, `TRUST_PROXY=1`).
+3. **Add a volume** (right-click the service → *Attach volume*, or **+ New → Volume**) mounted at **`/data`**.
+   Without it every redeploy starts a fresh bank.
+4. **Settings → Networking → Generate Domain** (port 8080). You get `https://<name>.up.railway.app`.
+5. Point the APK at it: set the repository variable **`AVERON_SERVER_URL`** (GitHub → Settings → Secrets and
+   variables → Actions → Variables) to that address, then re-run the *Android test build* workflow, or change
+   the default in `.github/workflows/android-test-build.yml`. Installed apps can also switch under **Server settings**.
+
+What the hosted sandbox exposes: it is reachable by anyone with the address. Customer demo accounts
+(`09171234567` / `Sandbox1234`) are shown on the sign-in screen and one-time codes come back in responses,
+as in every sandbox. The back office uses `SANDBOX_STAFF_PASSWORD` (the published demo staff password is not
+created when it is set). No real money moves. For real customers use `APP_MODE=production` (see above).
+
+
 ## Where things are
 
 | Path | Contents |

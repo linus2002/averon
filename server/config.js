@@ -23,6 +23,13 @@ function devSecrets() {
 
 /** Resolves the run mode from the environment and command line. Throws when it is missing, unknown
  *  or contradictory, so a server can never fall into sandbox mode by accident. */
+export function staffPassword(v) {
+  const p = String(v ?? '').trim();
+  if (!p) return null;
+  if (p.length < 12) throw new Error('SANDBOX_STAFF_PASSWORD must be at least 12 characters.');
+  return p;
+}
+
 export function resolveMode(e = env, argv = process.argv) {
   const flag = argv.includes('--sandbox') ? 'sandbox' : argv.includes('--production') ? 'production' : null;
   const fromEnv = e.APP_MODE ? String(e.APP_MODE).trim().toLowerCase() : null;
@@ -69,6 +76,10 @@ export const config = {
   // CORS for the Android app, whose page is served from the APK (http://localhost), not from here.
   // No cookies are used (bearer tokens), so no credentials are allowed either.
   allowedOrigins: allowedOrigins(env.ALLOWED_ORIGINS, mode),
+  // Sandbox staff password. A sandbox reachable from the internet (hosted test server) must not use
+  // the published demo password for the back office: set SANDBOX_STAFF_PASSWORD (12+ characters)
+  // before the first start, and the demo staff accounts are created with it instead.
+  staffPassword: staffPassword(env.SANDBOX_STAFF_PASSWORD),
   dbFile: env.DB_FILE || join(DATA_DIR, 'bank.sqlite'),
   currency: 'PHP',
   secrets: {
