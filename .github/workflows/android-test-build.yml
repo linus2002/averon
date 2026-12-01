@@ -38,7 +38,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24 # Capacitor 9 CLI requires Node >= 24
           cache: npm
           cache-dependency-path: mobile/package-lock.json
 
