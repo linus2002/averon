@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Averon back office</title>
+<meta name="theme-color" content="#060706">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- LUX UI kit, extracted verbatim. The back office reuses its desktop classes (kit-top, kit-nav, panel, grid, tags). -->
+<link rel="stylesheet" href="/kit/lux.css">
+<link rel="stylesheet" href="/admin.css">
+<link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="spriteHost"></div>
+<header class="kit-top" id="top" hidden>
+  <div class="brand"><img class="adm-logo" src="/img/brand/icon.svg" alt="" width="30" height="30">Averon back office</div>
+  <nav class="kit-nav" id="nav" aria-label="Back office sections"></nav>
+  <div class="row gap-10" id="who"></div>
+</header>
+<main class="kit adm-main" id="main" tabindex="-1"></main>
+<div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+<div class="adm-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><div class="panel adm-modal-box" id="modalBox"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

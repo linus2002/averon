@@ -1,0 +1,33 @@
+/* App shell layout. This file adds NO new colors, fonts, radii or shadows: the LUX kit
+   (kit/lux.css) is the only source of visual tokens. It only:
+   1. centers the kit's .phone frame on large screens (prototype / desktop preview),
+   2. turns the phone frame into the real full-screen viewport on phones (safe areas),
+   3. defines layout-only helpers composed from kit tokens. */
+.stage{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 0}
+.screen:focus{outline:none}
+#spriteHost{position:absolute;width:0;height:0;overflow:hidden}
+.screen.is-entering>*{animation:pop .28s var(--ease) both}
+.screen .ptr{display:grid;place-items:center;height:0;overflow:hidden;color:var(--lime-400);transition:height .2s var(--ease)}
+.full-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100% - 40px)}
+.qr-box{width:220px;height:220px;margin:0 auto;padding:12px;border-radius:var(--r-card);background:#fff;display:grid;place-items:center}
+.qr-box svg,.qr-box img,.qr-box canvas{width:100%;height:100%;display:block}
+.scan-view{position:relative;aspect-ratio:1;border-radius:var(--r-card);overflow:hidden;background:var(--s1);border:1px solid var(--line)}
+.scan-view video{width:100%;height:100%;object-fit:cover;display:block}
+.scan-view .frame{position:absolute;inset:16%;border-radius:var(--r-row);box-shadow:0 0 0 999px rgba(0,0,0,.45);border:2px solid var(--lime-400)}
+.selfie-view{position:relative;width:220px;height:220px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--s1);border:2px solid var(--lime-400)}
+.selfie-view video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.id-preview{width:100%;aspect-ratio:1.586;border-radius:var(--r-row);object-fit:cover;border:1px solid var(--line);background:var(--s2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bank-card .pan{letter-spacing:.12em}
+
+@media (max-width:520px){
+  .stage{padding:0;display:block}
+  .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .phone>.island,.phone>.home-ind,.phone>.status{display:none}
+  .screen{padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
+  .screen.no-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
+  .bnav{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+  .bottom-dock{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+  .m-toast{top:calc(env(safe-area-inset-top,0px) + 10px)}
+  .sheet{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}
+}

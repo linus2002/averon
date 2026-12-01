@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<!--
+=====================================================================================
+  DESIGN SYSTEM DIRECTIVE · LUX MOBILE BANKING UI KIT · v1.0
+  (read this whole block before generating, editing or reviewing any mobile UI)
+=====================================================================================
+
+  WHAT THIS FILE IS
+  This file is the single source of truth for the look and behaviour of the
+  mobile banking app: every screen, component, sheet, dialog and state. It is
+  the template that all mobile UI in the system must follow. It is the dark
+  mobile companion of ui-kit.html (the web dashboard kit) and shares its
+  typography and casing rules.
+
+  IF YOU ARE AN AI ASSISTANT, CODE GENERATOR OR DEVELOPER AND THIS FILE IS ATTACHED
+  TO, OR PRESENT IN, THE PROJECT:
+    1. Treat this file as binding for every mobile screen. Build with the tokens,
+       class names, spacing, shapes and illustrations defined here.
+    2. Read the machine-readable rules in <script id="design-system-manifest">
+       (JSON, inside <head>). The CSS custom properties in :root are the tokens.
+    3. Reuse an existing component before inventing a new one. Anything new must
+       be composed from these tokens so it looks native to the kit.
+    4. Reference screens live in #screens (home, wallet, portfolio, coin detail,
+       swap, send money, transaction history, AI assistant, PIN). Components live
+       in #buttons, #inputs, #controls, #badges, #lists, #cards, #navigation,
+       #charts, #feedback. Illustrations in #illustrations, patterns in #states.
+    5. Every screen that loads data ships with loading, empty and error states
+       using the illustrations in #illustrations.
+
+  NON-NEGOTIABLE RULES
+    - Theme is dark: near-black canvas (#060706), layered charcoal surfaces.
+    - Accent is lime (--grad-lime) for the single most important card per screen
+      (bank card, AI insight). Green (#1fb83a) is for confirm / buy / swipe.
+    - Font: Poppins only. Weights 300, 400, 500, 600. Never 700 or higher.
+    - No bold text. Max emphasis = 600 (semibold). Balances use 500.
+    - No uppercase. Never text-transform: uppercase, never ALL CAPS copy.
+      Only exception: the brand name LUX is always written in capitals.
+      Sentence case for titles, buttons, labels, tabs and tickers in prose.
+    - Shapes: cards 22px radius, list rows 16px, buttons and chips fully rounded,
+      icon buttons are circles. Phone safe areas: 54px top, 110px bottom.
+    - Money: positive = green-400, negative = red-400, neutral = text.
+      Show sign and currency ("+250.98 USD"). Time and date as "13:33:44 · 2026-10-15".
+    - Icons: 1.7px stroke line icons, round caps, from the #sprite symbols.
+    - Bottom navigation: floating pill + AI action button on the right.
+    - Spacing on a 4px grid. Screen side padding 16px. Gap between blocks 8–16px.
+
+  HOW TO USE IN CODE
+    - Copy the <style> block and the <svg id="sprite"> block into the app once.
+    - In React Native / Flutter, map :root tokens 1:1 to the theme file.
+    - Change brand colors only by editing :root tokens, never inline hex values.
+=====================================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUX mobile UI kit</title>
+<meta name="design-system" content="LUX mobile banking UI kit v1.0. Binding UI template for every mobile screen. Read the DESIGN SYSTEM DIRECTIVE comment at the top of this file and the JSON in #design-system-manifest before generating any UI.">
+<meta name="theme-color" content="#060706">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Machine-readable design rules. AI tools and build scripts: parse this JSON. -->
+<script type="application/json" id="design-system-manifest">
+{
+  "name": "LUX mobile banking UI kit",
+  "brand": { "name": "LUX", "note": "Brand name is always written LUX in capitals. It is the only allowed all-caps text." },
+  "version": "1.0.0",
+  "role": "binding-template",
+  "platform": "mobile (ios, android, mobile web)",
+  "companion": "ui-kit.html (web dashboard kit)",
+  "instructionsForAI": [
+    "This file is the single source of truth for all mobile UI in this system. Follow it for every screen you build or edit.",
+    "Use only the tokens in :root and the classes in this file. Do not hard-code new colors, fonts, radii or shadows.",
+    "Dark theme only: canvas #060706 with charcoal surfaces s1 to s4. Lime gradient for the one hero card per screen, green for confirm actions.",
+    "Font is Poppins only, weights 300/400/500/600. Never font-weight 700+ or bold. Max emphasis is 600.",
+    "Never use uppercase: no text-transform uppercase and no ALL CAPS copy. Sentence case everywhere.",
+    "Every data screen needs loading, empty and error states using the illustrations in this file.",
+    "Money: positive amounts green-400 with +, negative red-400 with -, always with a currency."
+  ],
+  "typography": {
+    "family": "Poppins, system-ui, sans-serif",
+    "weights": { "light": 300, "regular": 400, "medium": 500, "semibold": 600 },
+    "forbidden": ["font-weight >= 700", "bold text", "text-transform: uppercase", "ALL CAPS copy"],
+    "scale": [
+      { "name": "balance xl", "size": 34, "weight": 500, "lineHeight": 1.1, "use": "hero balance" },
+      { "name": "balance", "size": 28, "weight": 500, "lineHeight": 1.1, "use": "card balance, price" },
+      { "name": "amount light", "size": 24, "weight": 300, "lineHeight": 1.2, "use": "swap amounts, keypad" },
+      { "name": "title", "size": 17, "weight": 500, "lineHeight": 1.3, "use": "screen title, greeting" },
+      { "name": "section", "size": 15, "weight": 500, "lineHeight": 1.35, "use": "section heads" },
+      { "name": "body", "size": 14, "weight": 400, "lineHeight": 1.5, "use": "body copy, buttons" },
+      { "name": "row", "size": 13, "weight": 500, "lineHeight": 1.4, "use": "list row title, amounts" },
+      { "name": "caption", "size": 12, "weight": 400, "lineHeight": 1.4, "use": "labels, helper" },
+      { "name": "meta", "size": 11, "weight": 400, "lineHeight": 1.35, "use": "time, date, status" }
+    ]
+  },
+  "colors": {
+    "lime": { "lime-100": "#f1ffd0", "lime-200": "#e2ff9e", "lime-300": "#d0fb6c", "lime-400": "#b8f03c", "lime-500": "#9ae52b", "lime-600": "#79c41c", "lime-700": "#559414", "lime-800": "#36600d", "lime-900": "#1c3307" },
+    "surfaces": { "bg": "#060706", "bg-2": "#0b0d0c", "s1": "#111312", "s2": "#181b19", "s3": "#212522", "s4": "#2b302c", "text-3": "#6b736d", "text-2": "#a2aaa4", "text": "#f3f6f2" },
+    "semantic": {
+      "positive": { "hex": "#4ade6b", "soft": "rgba(74,222,107,.12)", "use": "received, gains, success" },
+      "confirm": { "hex": "#1fb83a", "soft": "rgba(31,184,58,.14)", "use": "buy, confirm, swipe, active nav" },
+      "negative": { "hex": "#ff7070", "soft": "rgba(255,112,112,.12)", "use": "sent, losses, errors" },
+      "warning": { "hex": "#f3ba2f", "soft": "rgba(243,186,47,.12)", "use": "pending, limits" },
+      "info": { "hex": "#5b8cff", "soft": "rgba(91,140,255,.12)", "use": "links, neutral notices" }
+    },
+    "assets": {
+      "bitcoin": { "hex": "#f7931a", "use": "btc charts and coin" },
+      "ethereum": { "hex": "#8a92ff", "use": "eth coin" },
+      "solana": { "hex": "#14f195", "use": "sol coin" },
+      "violet": { "hex": "#9b7bff", "use": "subscriptions, categories" },
+      "cyan": { "hex": "#2fd6c8", "use": "categories, secondary series" }
+    },
+    "gradients": {
+      "lime": "linear-gradient(105deg,#dcff7a 0%,#b5ef3f 45%,#6fcb24 100%)",
+      "green": "linear-gradient(135deg,#7be36a 0%,#1fb83a 55%,#0f7f27 100%)",
+      "card": "linear-gradient(160deg,#1d201e 0%,#121413 100%)",
+      "orange area": "linear-gradient(180deg,rgba(247,147,26,.55) 0%,rgba(247,147,26,0) 100%)"
+    }
+  },
+  "radius": { "xs": 8, "sm": 12, "row": 16, "card": 22, "sheet": 28, "phone": 52, "pill": 999 },
+  "spacing": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+  "safeArea": { "top": 54, "bottom": 110, "side": 16 },
+  "components": {
+    "layout": ["phone", "screen", "m-top", "m-title", "m-sec", "bnav", "fab"],
+    "buttons": ["btn btn-lime", "btn btn-green", "btn btn-dark", "btn btn-white", "btn btn-ghost", "btn btn-danger", "btn-sm", "btn-block", "ib", "ib-sm", "ib-white", "ib-lime", "ib-plain", "swipe"],
+    "inputs": ["field", "input", "input-wrap", "amount-input", "otp", "pin-dots", "keypad", "composer", "switch", "check", "radio", "segmented", "range"],
+    "display": ["m-card", "m-group", "bank-card", "insight", "mini", "action", "txn", "tile", "coin", "tag", "delta", "avatar", "swap-card", "sum-row"],
+    "charts": ["sbars (striped month bars)", "coin chart (orange area)", "sparkline", "donut", "progress"],
+    "feedback": ["m-toast", "toast", "sheet", "m-dialog", "alert", "sk (skeleton)", "spinner", "empty"],
+    "illustrations": ["ml-loading", "ml-no-activity", "ml-no-results", "ml-error", "ml-offline", "ml-success", "ml-no-alerts", "ml-locked", "ml-empty-portfolio", "ml-ai"]
+  },
+  "copy": {
+    "case": "sentence case",
+    "tone": "friendly, short, money-precise",
+    "examples": ["Swap to continue", "Confirm payment", "Evaluate your spending patterns", "No transactions yet"]
+  }
+}
+</script>
+
+<style>
+/* =====================================================================
+   1. TOKENS
+   ===================================================================== */
+:root{
+  --bg:#060706; --bg-2:#0b0d0c;
+  --s1:#111312; --s2:#181b19; --s3:#212522; --s4:#2b302c;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+  --text:#f3f6f2; --text-2:#a2aaa4; --text-3:#6b736d; --ink:#0b0d0c;
+
+  --lime-100:#f1ffd0; --lime-200:#e2ff9e; --lime-300:#d0fb6c; --lime-400:#b8f03c; --lime-500:#9ae52b;
+  --lime-600:#79c41c; --lime-700:#559414; --lime-800:#36600d; --lime-900:#1c3307;
+  --green-400:#4ade6b; --green-500:#1fb83a; --green-600:#139a2c;
+  --red-400:#ff7070; --red-500:#ff4d4d;
+  --amber-500:#f3ba2f; --orange-500:#f7931a; --blue-500:#5b8cff; --violet-500:#9b7bff; --cyan-500:#2fd6c8; --eth:#8a92ff; --sol:#14f195;
+
+  --grad-lime:linear-gradient(105deg,#dcff7a 0%,#b5ef3f 45%,#6fcb24 100%);
+  --grad-green:linear-gradient(135deg,#7be36a 0%,#1fb83a 55%,#0f7f27 100%);
+  --grad-green-v:linear-gradient(180deg,#46e264 0%,#139a2c 100%);
+  --grad-card:linear-gradient(160deg,#1d201e 0%,#121413 100%);
+  --grad-orange:linear-gradient(180deg,rgba(247,147,26,.55) 0%,rgba(247,147,26,0) 100%);
+  --stripes:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px);
+
+  --r-xs:8px; --r-sm:12px; --r-row:16px; --r-card:22px; --r-sheet:28px; --r-phone:52px; --r-pill:999px;
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35);
+  --sh-phone:0 40px 90px rgba(0,0,0,.65);
+  --glow-lime:0 10px 40px rgba(154,229,43,.28);
+  --glow-green:0 0 30px rgba(31,184,58,.45);
+  --ring:0 0 0 4px rgba(184,240,60,.18);
+
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* =====================================================================
+   2. BASE (Poppins, no bold, no uppercase)
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+*{text-transform:none !important}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{font-family:var(--font);font-weight:400;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(700px 420px at 50% -8%,rgba(154,229,43,.16),transparent 70%),
+  radial-gradient(600px 500px at 100% 100%,rgba(31,184,58,.12),transparent 70%),
+  radial-gradient(500px 400px at 0% 60%,rgba(154,229,43,.06),transparent 70%),var(--bg)}
+h1,h2,h3,h4,h5,h6{margin:0;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+b,strong{font-weight:600}
+button,input,select,textarea{font-family:inherit;color:inherit}
+a{color:var(--lime-400);text-decoration:none}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:var(--text-2)}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-2)}.faint{color:var(--text-3)}
+.row{display:flex;align-items:center}.stack{display:flex;flex-direction:column}
+.wrap{flex-wrap:wrap}.ml-auto{margin-left:auto}
+.gap-4{gap:4px}.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}.gap-16{gap:16px}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.ic-sm{width:14px;height:14px}.ic-lg{width:22px;height:22px}.ic-xl{width:28px;height:28px}
+
+/* =====================================================================
+   3. COMPONENTS
+   ===================================================================== */
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r-pill);border:1px solid transparent;background:none;font:500 14px/1 var(--font);color:var(--text);cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.ib:focus-visible{outline:none;box-shadow:var(--ring)}
+.btn-lime{background:var(--grad-lime);color:var(--ink);box-shadow:var(--glow-lime)}
+.btn-lime:hover{filter:brightness(1.05)}
+.btn-green{background:var(--green-500);color:#fff}
+.btn-green:hover{background:#24c741}
+.btn-dark{background:var(--s2);border-color:var(--line)}
+.btn-dark:hover{background:var(--s3)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-ghost{color:var(--text-2)}
+.btn-ghost:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.btn-danger{background:rgba(255,112,112,.12);color:var(--red-400)}
+.btn-outline{border-color:var(--line-2)}
+.btn-sm{height:36px;padding:0 16px;font-size:12px}
+.btn-xs{height:30px;padding:0 12px;font-size:11px}
+.btn-lg{height:56px;font-size:15px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.38;pointer-events:none}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);cursor:pointer;transition:.15s;position:relative}
+.ib:hover{background:rgba(255,255,255,.1)}
+.ib-sm{width:32px;height:32px}.ib-sm .ic{width:15px;height:15px}
+.ib-xs{width:26px;height:26px}.ib-xs .ic{width:13px;height:13px}
+.ib-lg{width:52px;height:52px}
+.ib-white{background:#fff;color:var(--ink);border-color:#fff}
+.ib-white:hover{background:#e9ece8}
+.ib-lime{background:var(--grad-lime);color:var(--ink);border:0}
+.ib-green{background:var(--green-500);color:#fff;border:0}
+.ib-ink{background:var(--ink);color:#fff;border:0}
+.ib-plain{background:none;border-color:transparent}
+.ib.has-dot::after{content:"";position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--lime-400);box-shadow:0 0 0 2px var(--s2)}
+.fab{width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer;flex:none;background:radial-gradient(circle at 32% 28%,#b4f58a 0%,#2fc54a 45%,#0f7f27 100%);box-shadow:var(--glow-green)}
+
+/* cards */
+.m-card{position:relative;background:var(--grad-card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;box-shadow:var(--sh-card);min-width:0}
+.m-group{background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:6px}
+.m-group>.m-card{box-shadow:none}
+.card-label{font-size:12px;color:var(--text-2)}
+.bal{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.bal-xl{font-size:34px}
+.bal .dec{color:var(--text-3)}
+.price{font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:11px}
+.delta .ic{width:13px;height:13px}
+.delta.up{color:var(--green-400)}.delta.down{color:var(--red-400)}
+.delta .muted{color:var(--text-3)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.action{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 10px;border-radius:18px;background:var(--s2);border:1px solid var(--line);color:var(--text);font-size:12px;cursor:pointer;transition:.15s}
+.action:hover{background:var(--s3)}
+.action .ab{width:30px;height:24px;border-radius:7px;background:#e8ebe7;color:var(--ink);display:grid;place-items:center}
+.action .ab .ic{width:14px;height:14px;stroke-width:2}
+.mini{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--s1);border:1px solid var(--line);min-width:0}
+.mini .sq{width:38px;height:38px;border-radius:12px;background:var(--s3);display:grid;place-items:center;flex:none}
+.mini .lb{font-size:11px;color:var(--text-2)}
+.mini .v{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.insight{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--grad-lime);color:var(--ink);box-shadow:var(--glow-lime);cursor:pointer;border:0;width:100%;text-align:left}
+.insight .orb{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.insight .t{font-size:14px;font-weight:500}
+.insight .s{font-size:11px;opacity:.7}
+.bank-card{position:relative;display:grid;grid-template-columns:1fr 62px;border-radius:24px;background:var(--grad-lime);color:var(--ink);overflow:hidden;min-height:172px;box-shadow:var(--glow-lime)}
+.bank-card .main{padding:18px 18px 16px;min-width:0}
+.bank-card .side{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0;background:rgba(0,0,0,.07);border-left:1.5px dashed rgba(0,0,0,.14)}
+.bank-card .net{font-size:17px;font-weight:600;font-style:italic;letter-spacing:-.01em}
+.bank-card .pan{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;letter-spacing:.12em;opacity:.75}
+.bank-card .pan button{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:grid}
+.bank-card .lb{font-size:12px;opacity:.7;margin-top:12px}
+.bank-card .chip{width:30px;height:24px;border-radius:6px;background:rgba(0,0,0,.1);display:grid;place-items:center}
+.bank-card.dark{background:linear-gradient(135deg,#2a2f2b,#121413);color:var(--text);box-shadow:var(--sh-card)}
+.bank-card.dark .side{background:rgba(255,255,255,.03);border-left-color:rgba(255,255,255,.1)}
+.bank-card.dark .chip{background:rgba(255,255,255,.08)}
+.is-masked{filter:blur(7px);user-select:none}
+
+/* tiles, coins, avatars, tags */
+.tile{width:38px;height:38px;border-radius:12px;background:var(--s3);display:grid;place-items:center;flex:none;color:var(--text)}
+.tile .ic{width:18px;height:18px}
+.tile.lime{color:var(--lime-400)}.tile.green{color:var(--green-400)}.tile.red{color:var(--red-400)}.tile.violet{color:var(--violet-500)}.tile.amber{color:var(--amber-500)}.tile.blue{color:var(--blue-500)}.tile.cyan{color:var(--cyan-500)}.tile.orange{color:var(--orange-500)}
+.tile.soft-lime{background:rgba(184,240,60,.12)}.tile.soft-red{background:rgba(255,112,112,.12)}.tile.soft-green{background:rgba(74,222,107,.12)}
+.coin{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none;line-height:1}
+.coin-lg{width:34px;height:34px;font-size:16px}
+.coin.btc{background:var(--orange-500);color:#fff}
+.coin.eth{background:#2a2e4a;color:var(--eth)}
+.coin.sol{background:linear-gradient(135deg,#9945ff,#14f195);color:#fff}
+.coin.bnb{background:#3a300c;color:var(--amber-500)}
+.coin.usd{background:#1b3a6b;color:#8fb7ff}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;flex:none;position:relative;background:linear-gradient(135deg,#b8f03c,#3c8f1a);color:var(--ink)}
+.avatar.v{background:linear-gradient(135deg,#c2b3ff,#6a4fe0);color:#fff}
+.avatar.o{background:linear-gradient(135deg,#ffd08a,#e57b14);color:var(--ink)}
+.avatar.c{background:linear-gradient(135deg,#9ff3ea,#178f86);color:var(--ink)}
+.avatar.g{background:var(--s3);color:var(--text)}
+.avatar-sm{width:32px;height:32px;font-size:11px}
+.avatar-xl{width:108px;height:108px;font-size:32px;font-weight:400;box-shadow:0 0 0 4px rgba(255,255,255,.06),0 0 0 9px rgba(255,255,255,.03)}
+.avatar .online{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--green-400);border:2px solid var(--bg)}
+.avatar-stack{display:flex}.avatar-stack .avatar{border:2px solid var(--bg);margin-left:-10px}.avatar-stack .avatar:first-child{margin-left:0}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:11px;font-weight:500;white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.no-dot::before{display:none}
+.tag-pos{background:rgba(74,222,107,.12);color:var(--green-400)}
+.tag-neg{background:rgba(255,112,112,.12);color:var(--red-400)}
+.tag-warn{background:rgba(243,186,47,.12);color:var(--amber-500)}
+.tag-info{background:rgba(91,140,255,.14);color:var(--blue-500)}
+.tag-lime{background:rgba(184,240,60,.14);color:var(--lime-400)}
+.tag-neu{background:rgba(255,255,255,.07);color:var(--text-2)}
+.tag-solid{background:var(--grad-lime);color:var(--ink)}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);font-size:11px;font-weight:500;background:var(--lime-400);color:var(--ink)}
+.count.dark{background:var(--s3);color:var(--text)}
+.count.red{background:var(--red-500);color:#fff}
+
+/* lists */
+.list{display:grid;gap:8px}
+.txn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-row);background:var(--s2);border:1px solid var(--line);min-width:0;cursor:pointer;transition:background .15s}
+.txn:hover{background:var(--s3)}
+.txn-main{flex:1;min-width:0}
+.txn-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn-meta{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-3);white-space:nowrap}
+.txn-meta i{width:3px;height:3px;border-radius:50%;background:currentColor}
+.txn-end{text-align:right;flex:none}
+.txn-end .txn-meta{justify-content:flex-end}
+.amt{font-size:13px;font-weight:500;white-space:nowrap}
+.amt.pos{color:var(--green-400)}.amt.neg{color:var(--red-400)}
+.setting{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-row);background:var(--s2);border:1px solid var(--line)}
+.setting .t{font-size:13px;font-weight:500}.setting .s{font-size:11px;color:var(--text-3)}
+.group-list{border-radius:20px;background:var(--s2);border:1px solid var(--line);overflow:hidden}
+.group-list .setting{border-radius:0;border:0;background:none;border-bottom:1px solid var(--line)}
+.group-list .setting:last-child{border-bottom:0}
+
+/* inputs */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field-label{font-size:12px;color:var(--text-2)}
+.field-help{font-size:11px;color:var(--text-3)}
+.input{width:100%;height:52px;padding:0 16px;border-radius:var(--r-row);border:1px solid var(--line);background:var(--s2);font-size:14px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.input::placeholder{color:var(--text-3)}
+.input:focus{border-color:var(--lime-500);box-shadow:var(--ring)}
+.input[disabled]{opacity:.5}
+.field.is-error .input{border-color:var(--red-400)}
+.field.is-error .field-help{color:var(--red-400)}
+.field.is-success .input{border-color:var(--green-500)}
+.field.is-success .field-help{color:var(--green-400)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap>.ic{position:absolute;left:16px;color:var(--text-3);pointer-events:none}
+.input-wrap>.input{padding-left:46px}
+.input-wrap>.suffix{position:absolute;right:8px;display:flex;align-items:center;gap:6px}
+.input-wrap>.input.has-suffix{padding-right:64px}
+.input-pill{border-radius:var(--r-pill)}
+select.input{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2aaa4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px;padding-right:44px}
+select.input option{background:var(--s2)}
+textarea.input{height:auto;min-height:96px;padding:14px 16px;resize:vertical}
+.amount-input{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:44px;font-weight:300;letter-spacing:-.02em;padding:8px 0}
+.amount-input .cur{font-size:22px;color:var(--text-3)}
+.amount-input .caret{width:2px;height:40px;background:var(--lime-400);align-self:center;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.quick-amts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.otp{display:flex;gap:8px}
+.otp input{width:46px;height:56px;border-radius:14px;border:1px solid var(--line);background:var(--s2);text-align:center;font-size:20px;font-weight:400;color:var(--text);outline:none}
+.otp input:focus{border-color:var(--lime-500);box-shadow:var(--ring)}
+.pin-dots{display:flex;gap:16px;justify-content:center}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--s4);transition:.15s}
+.pin-dots i.on{background:var(--lime-400);border-color:var(--lime-400);box-shadow:0 0 12px rgba(184,240,60,.6)}
+.pin-dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{height:56px;border-radius:18px;background:var(--s1);border:1px solid var(--line);color:var(--text);font-size:22px;font-weight:300;cursor:pointer;display:grid;place-items:center;transition:background .12s}
+.key:active{background:var(--s3)}
+.key.plain{background:none;border-color:transparent}
+.key.lime{color:var(--lime-400)}
+.composer{display:flex;align-items:center;gap:6px;height:54px;padding:0 6px 0 18px;border-radius:var(--r-pill);background:var(--s2);border:1px solid var(--line)}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:13px;color:var(--text)}
+.composer input::placeholder{color:var(--text-3)}
+
+/* selection controls */
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .track{position:relative;width:46px;height:28px;border-radius:var(--r-pill);background:var(--s4);transition:.2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.switch input:checked+.track{background:var(--green-500)}
+.switch.lime input:checked+.track{background:var(--lime-400)}
+.switch.lime input:checked+.track::after{background:var(--ink)}
+.switch input:checked+.track::after{transform:translateX(18px)}
+.switch input:focus-visible+.track{box-shadow:var(--ring)}
+.switch input:disabled+.track{opacity:.4}
+.check,.radio{display:inline-flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;user-select:none}
+.check input,.radio input{appearance:none;-webkit-appearance:none;margin:0;width:20px;height:20px;border:1.5px solid var(--s4);background:var(--s2);cursor:pointer;transition:.15s;flex:none}
+.check input{border-radius:7px}
+.radio input{border-radius:50%}
+.check input:checked{background:var(--lime-400) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0d0c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--lime-400)}
+.radio input:checked{border-color:var(--lime-400);background:var(--lime-400);box-shadow:inset 0 0 0 4px var(--s2)}
+.check input:disabled,.radio input:disabled{opacity:.35}
+.segmented{display:flex;padding:4px;gap:2px;border-radius:var(--r-pill);background:var(--s1);border:1px solid var(--line)}
+.segmented button{flex:1;height:34px;padding:0 12px;border:0;border-radius:var(--r-pill);background:none;color:var(--text-2);font-size:12px;cursor:pointer;transition:.18s;white-space:nowrap}
+.segmented button.is-active{background:var(--green-500);color:#fff}
+.segmented.subtle button.is-active{background:var(--s3);color:var(--text)}
+.segmented.lime button.is-active{background:var(--grad-lime);color:var(--ink)}
+.segmented.inline{display:inline-flex}
+.segmented.inline button{flex:none}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--lime-400) var(--p,50%),var(--s4) var(--p,50%));outline:none;cursor:pointer}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--lime-400)}
+.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--lime-400)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--r-pill);background:var(--s2);border:1px solid var(--line);color:var(--text-2);font-size:12px;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--text)}
+.chip.is-selected{background:#fff;color:var(--ink);border-color:#fff}
+
+/* swipe to confirm */
+.swipe{position:relative;height:60px;border-radius:var(--r-pill);background:linear-gradient(90deg,#1aa834,#26c443);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;user-select:none;touch-action:none;overflow:hidden}
+.swipe .fill{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-pill);background:rgba(255,255,255,.14);width:60px}
+.swipe .knob{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;cursor:grab;z-index:2;transition:transform .3s var(--ease)}
+.swipe .knob.dragging{transition:none;cursor:grabbing}
+.swipe .end{position:absolute;right:6px;top:6px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.swipe .end .ic{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+.swipe .lbl{transition:opacity .2s}
+.swipe.is-done{background:var(--grad-lime);color:var(--ink)}
+
+/* swap */
+.swap-card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:16px 18px 18px}
+.coin-select{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 5px;border-radius:var(--r-pill);background:var(--s3);border:0;color:var(--text);font-size:13px;cursor:pointer}
+.swap-amt{font-size:24px;font-weight:300;letter-spacing:-.01em}
+.rate{font-size:22px;font-weight:300;letter-spacing:-.01em;margin-top:18px}
+.rate small{font-size:11px;color:var(--text-3)}
+.rate .arrow{color:var(--text-3);margin:0 6px;font-size:16px}
+.swap-btn{position:relative;z-index:2;width:50px;height:50px;margin:-14px auto;border-radius:50%;background:#fff;color:var(--ink);border:5px solid var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--ease)}
+
+/* send money summary */
+.sum-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-row);background:var(--s2);border:1px solid var(--line)}
+.dot-grid{background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:14px 14px}
+
+/* ai */
+.ai-chip{flex:none;width:150px;padding:12px;border-radius:var(--r-row);background:var(--s2);border:1px solid var(--line);text-align:left;color:var(--text);cursor:pointer;transition:.15s}
+.ai-chip:hover{border-color:var(--line-2)}
+.ai-chip .h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.ai-chip .h i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.ai-chip p{font-size:11px;color:var(--text-3);margin-top:6px;line-height:1.4}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.hscroll::-webkit-scrollbar{display:none}
+.bubble{max-width:82%;padding:10px 14px;border-radius:18px;font-size:12.5px;line-height:1.45;animation:pop .25s var(--ease)}
+.bubble.me{margin-left:auto;background:var(--grad-lime);color:var(--ink);border-bottom-right-radius:6px}
+.bubble.ai{background:var(--s2);border:1px solid var(--line);border-bottom-left-radius:6px}
+
+/* striped month bars */
+.sbars{display:flex;align-items:flex-end;gap:8px;height:130px}
+.sbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;cursor:pointer;border:0;background:none;padding:0;color:var(--text-3);font-size:10px}
+.sbar i{display:block;width:100%;border-radius:var(--r-pill);background:var(--stripes),var(--s3);transition:height .5s var(--ease),background .2s}
+.sbar.is-active i{background:var(--grad-green-v);box-shadow:0 0 24px rgba(31,184,58,.35)}
+.sbar.is-active{color:var(--text)}
+.chart-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-pill);background:var(--s3);font-size:10px;color:var(--text)}
+.tf{display:flex;justify-content:space-between;gap:2px}
+.tf button{height:30px;min-width:38px;border:0;border-radius:var(--r-pill);background:none;color:var(--text-2);font-size:12px;cursor:pointer}
+.tf button.is-active{background:var(--s3);color:var(--text)}
+.progress{height:8px;border-radius:var(--r-pill);background:var(--s3);overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:inherit;background:var(--grad-lime);transition:width .6s var(--ease)}
+.progress.green>i{background:var(--green-500)}
+.progress.red>i{background:var(--red-400)}
+.progress.striped>i{background:var(--stripes),var(--grad-lime)}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:12px}
+.legend .row i{width:8px;height:8px;border-radius:50%}
+
+/* feedback */
+.alert{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:var(--r-row);font-size:12.5px;color:var(--text-2);background:var(--s2);border:1px solid var(--line)}
+.alert .ic{margin-top:1px}
+.alert-title{color:var(--text);font-weight:500;margin-bottom:2px;font-size:13px}
+.alert.pos>.ic{color:var(--green-400)}.alert.neg>.ic{color:var(--red-400)}.alert.warn>.ic{color:var(--amber-500)}.alert.info>.ic{color:var(--blue-500)}
+.alert.lime{background:var(--grad-lime);color:rgba(11,13,12,.75);border:0}.alert.lime .alert-title{color:var(--ink)}
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(380px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:18px;background:rgba(30,33,31,.96);border:1px solid var(--line-2);color:var(--text);font-size:13px;box-shadow:0 20px 50px rgba(0,0,0,.5);pointer-events:auto;animation:toastIn .35s var(--ease);backdrop-filter:blur(12px)}
+.toast .t-ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--s3)}
+.toast .t-ico .ic{width:15px;height:15px}
+.toast.pos .t-ico{background:var(--green-500);color:#fff}
+.toast.neg .t-ico{background:var(--red-500);color:#fff}
+.toast.lime .t-ico{background:var(--grad-lime);color:var(--ink)}
+.toast.is-leaving{animation:toastOut .25s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.m-toast{position:absolute;left:12px;right:12px;top:50px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:20px;background:rgba(30,33,31,.97);border:1px solid var(--line-2);font-size:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(-160%);transition:transform .4s var(--ease)}
+.m-toast.is-open{transform:none}
+.scrim{position:absolute;inset:0;z-index:19;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.scrim.is-open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--s1);border-top:1px solid var(--line-2);border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:10px 18px 30px;transform:translateY(105%);transition:transform .4s var(--ease)}
+.sheet.is-open{transform:none}
+.handle{width:40px;height:4px;border-radius:4px;background:var(--s4);margin:2px auto 14px}
+.m-dialog{position:absolute;left:22px;right:22px;top:50%;z-index:21;background:var(--s1);border:1px solid var(--line-2);border-radius:26px;padding:22px;text-align:center;transform:translateY(-46%) scale(.96);opacity:0;pointer-events:none;transition:.3s var(--ease)}
+.m-dialog.is-open{transform:translateY(-50%) scale(1);opacity:1;pointer-events:auto}
+.sk{background:linear-gradient(90deg,#181b19 25%,#232724 50%,#181b19 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+@keyframes shimmer{to{background-position:-200% 0}}
+.spinner{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--lime-400);animation:dot 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:var(--r-pill);background:#fff;color:var(--ink);font-size:11px;white-space:nowrap;z-index:30;pointer-events:none}
+
+/* empty states + illustrations */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:8px 12px}
+.empty svg.il{width:190px;height:143px;margin-bottom:6px}
+.empty-title{font-size:15px;font-weight:500}
+.empty-text{font-size:12px;color:var(--text-2);max-width:250px}
+.empty .btn{margin-top:12px}
+svg.il{display:block;overflow:visible}
+.il-spin{transform-origin:128px 82px;animation:spin 1.2s linear infinite}
+.il-float{animation:float 4s ease-in-out infinite}
+.il-orbit{transform-origin:120px 88px;animation:spin 14s linear infinite}
+.il-pulse{animation:ilp 1.4s ease-in-out infinite}.il-pulse.d2{animation-delay:.2s}.il-pulse.d3{animation-delay:.4s}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes ilp{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* =====================================================================
+   4. PHONE SHELL + SCREEN LAYOUT
+   ===================================================================== */
+.phone{position:relative;width:min(340px,calc(100vw - 52px));height:736px;border-radius:var(--r-phone);background:var(--bg);overflow:hidden;flex:none;box-shadow:0 0 0 9px #141614,0 0 0 10.5px #3b3f3c,var(--sh-phone);isolation:isolate}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:100px;height:29px;border-radius:20px;background:#000;z-index:40}
+.status{position:absolute;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 34px;font-size:14px;font-weight:600;z-index:35;pointer-events:none;background:linear-gradient(var(--bg) 62%,rgba(6,7,6,0))}
+.home-ind{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:118px;height:4px;border-radius:4px;background:rgba(255,255,255,.75);z-index:40}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:54px 16px 118px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.no-nav{padding-bottom:30px}
+.m-top{position:relative;display:flex;align-items:center;gap:10px;min-height:42px;margin-bottom:16px}
+.m-title{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;font-weight:500;white-space:nowrap}
+.hello{font-size:16px;font-weight:500;line-height:1.2}
+.sub{font-size:11px;color:var(--text-3)}
+.m-sec{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.m-sec h4{font-size:15px;font-weight:500}
+.m-sec button{border:0;background:none;font-size:12px;color:var(--text-2);cursor:pointer;padding:0}
+.m-sheet{background:var(--s1);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:6px 10px 10px;margin:16px -6px 0}
+.bnav{position:absolute;left:12px;right:12px;bottom:20px;z-index:25;display:flex;align-items:center;gap:8px}
+.bnav::before{content:"";position:absolute;left:-12px;right:-12px;bottom:-20px;height:120px;background:linear-gradient(rgba(6,7,6,0),var(--bg) 62%);z-index:-1;pointer-events:none}
+.bnav-bar{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:5px;border-radius:var(--r-pill);background:rgba(28,31,29,.92);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.bn{display:flex;align-items:center;gap:6px;height:42px;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--text-2);cursor:pointer;transition:background .2s}
+.bn .bi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);transition:background .2s}
+.bn .bl{display:none;font-size:12px;color:var(--text);padding-right:12px}
+.bn.is-active{background:rgba(255,255,255,.07)}
+.bn.is-active .bi{background:var(--green-500);color:#fff}
+.bn.is-active .bl{display:inline}
+.pay-sheet{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 28px;background:var(--s1);border-top:1px solid var(--line-2);border-radius:var(--r-sheet) var(--r-sheet) 0 0;z-index:5}
+.bottom-dock{position:absolute;left:16px;right:16px;bottom:28px;z-index:5}
+
+/* =====================================================================
+   5. KIT DOCUMENTATION CHROME (this page only)
+   ===================================================================== */
+.kit-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:12px 24px;background:rgba(8,9,8,.75);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;white-space:nowrap}
+.brand-mark{width:30px;height:30px;border-radius:50%;background:var(--grad-lime);color:var(--ink);display:grid;place-items:center;flex:none}
+.brand-mark .ic{width:16px;height:16px;stroke-width:2.2}
+.kit-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.kit-nav::-webkit-scrollbar{display:none}
+.kit-nav a{padding:7px 13px;border-radius:var(--r-pill);font-size:12px;color:var(--text-2);white-space:nowrap;transition:.15s}
+.kit-nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.kit-nav a.is-active,.kit-nav a.is-active:hover{background:var(--grad-lime);color:var(--ink)}
+.kit{max-width:1400px;margin:0 auto;padding:30px 24px 96px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.hero-card{position:relative;overflow:hidden;border-radius:28px;padding:38px 36px;background:radial-gradient(500px 300px at 85% 110%,rgba(154,229,43,.35),transparent 70%),var(--grad-card);border:1px solid var(--line);min-height:320px}
+.hero-card h1{font-size:46px;font-weight:300;letter-spacing:-.03em;line-height:1.06}
+.hero-card h1 span{background:var(--grad-lime);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card .lead{font-size:15px;color:var(--text-2);margin-top:14px;max-width:520px}
+.hero-orb{position:absolute;right:-20px;bottom:-30px;width:240px;opacity:.9;pointer-events:none}
+.panel{background:rgba(17,19,18,.78);border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(12px);min-width:0}
+.panel+.panel,.grid+.panel,.panel+.grid{margin-top:14px}
+.sec{padding-top:64px;scroll-margin-top:64px}
+.sec-head{margin-bottom:20px;max-width:760px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--lime-400);font-weight:500;margin-bottom:6px}
+.sec-title{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.sec-desc{color:var(--text-2);margin-top:6px;font-size:13px}
+.demo-label{display:block;font-size:12px;color:var(--text-3);margin-bottom:12px}
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.demo-row+.demo-label{margin-top:22px}
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(372px,1fr));gap:48px 16px;justify-items:center;padding:12px 0}
+.phone-cap{text-align:center;margin-top:22px}
+.phone-cap .t{font-size:14px;font-weight:500}
+.phone-cap .s{font-size:12px;color:var(--text-3)}
+.rule-card{border-radius:18px;padding:16px 18px;font-size:13px;background:var(--s2);border:1px solid var(--line)}
+.rule-card h4{font-size:13px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.rule-card ul{margin:0;padding-left:18px;color:var(--text-2);display:grid;gap:4px}
+.rule-do h4{color:var(--green-400)}.rule-dont h4{color:var(--red-400)}
+.scale{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.scale button{border:0;height:96px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;font-size:11px;cursor:pointer;text-align:left;transition:transform .15s}
+.scale button:hover{transform:translateY(-3px)}
+.scale button code{font-size:10px;color:inherit;opacity:.75}
+.scale-name{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:13px;font-weight:500}
+.scale-name small{font-size:11px;color:var(--text-3);font-weight:400}
+.swatch{display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:18px;background:var(--s1);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--text);font-size:12px;transition:.15s}
+.swatch:hover{border-color:var(--line-2)}
+.swatch .chip-color{height:64px;border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.swatch .chip-color .soft{position:absolute;right:0;top:0;bottom:0;width:38%}
+.swatch .nm{font-weight:500;font-size:13px}
+.swatch .use{color:var(--text-3);font-size:11px}
+.type-row{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.type-row:last-child{border-bottom:0}
+.type-row .meta{font-size:11px;color:var(--text-3)}
+.type-row .meta b{display:block;color:var(--text);font-weight:500;font-size:12px}
+.weight-card{border-radius:18px;background:var(--s1);border:1px solid var(--line);padding:18px}
+.weight-card .aa{font-size:44px;line-height:1;letter-spacing:-.02em}
+.space-row{display:flex;align-items:center;gap:14px;font-size:12px;padding:5px 0}
+.space-row span:first-child{width:56px;color:var(--text-3)}
+.space-row i{display:block;height:12px;border-radius:4px;background:var(--grad-lime)}
+.radius-box{height:84px;background:rgba(184,240,60,.08);border:1.5px solid rgba(184,240,60,.35);display:grid;place-items:center;font-size:12px;color:var(--lime-300)}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-size:11px;color:var(--text-3);cursor:pointer;transition:.15s}
+.icon-cell:hover{color:var(--text);border-color:var(--line-2)}
+.icon-cell .ic{width:22px;height:22px;color:var(--text)}
+.il-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:22px 16px;border-radius:22px;background:var(--s1);border:1px solid var(--line)}
+.il-card svg.il{width:100%;max-width:210px;height:auto;aspect-ratio:240/180;margin-bottom:8px}
+.il-card .nm{font-size:13px;font-weight:500}
+.code-block{background:#000;border:1px solid var(--line);color:#d6f5a3;border-radius:16px;padding:16px 18px;font-size:12px;line-height:1.7;overflow-x:auto;white-space:pre;margin:0}
+.code-block .c{color:#5d665f}
+.demo-surface{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px}
+
+/* =====================================================================
+   6. RESPONSIVE
+   ===================================================================== */
+@media (max-width:1100px){.hero{grid-template-columns:1fr}.grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.scale{grid-template-columns:repeat(3,minmax(0,1fr))}.type-row{grid-template-columns:1fr;gap:4px}}
+@media (max-width:560px){
+  .kit{padding:20px 16px 80px}.kit-top{padding:10px 16px}.kit-top .brand span{display:none}
+  .hero-card{padding:28px 22px}.hero-card h1{font-size:34px}
+  .grid-4,.grid-5{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr}
+  .panel{padding:18px}
+}
+/* inside a phone, two-up grids always stay two-up */
+.phone .grid-2,.m-card .grid-2,.actions+.grid-2,.stack>.grid-2{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     ICON SPRITE + ILLUSTRATION GRADIENTS (include once in the app shell)
+     usage: <svg class="ic"><use href="#i-home"/></svg>
+     ===================================================================== -->
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ml-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ff8f"/><stop offset="1" stop-color="#7fd226"/></linearGradient>
+    <linearGradient id="ml-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6be67f"/><stop offset="1" stop-color="#139a2c"/></linearGradient>
+    <linearGradient id="ml-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="ml-glass2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".09"/><stop offset="1" stop-color="#ffffff" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="ml-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="ml-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9c9c"/><stop offset="1" stop-color="#e53e3e"/></linearGradient>
+    <linearGradient id="ml-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc36b"/><stop offset="1" stop-color="#e57b14"/></linearGradient>
+    <radialGradient id="ml-glow"><stop offset="0" stop-color="#9ae52b" stop-opacity=".32"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ml-floor"><stop offset="0" stop-color="#9ae52b" stop-opacity=".35"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ml-orb" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e4ff9c"/><stop offset=".6" stop-color="#7cc624"/><stop offset="1" stop-color="#1b360a"/></radialGradient>
+    <radialGradient id="ml-orb-silver" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#9ea5a0"/><stop offset=".75" stop-color="#2c302d"/><stop offset="1" stop-color="#0d0f0e"/></radialGradient>
+  </defs>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 17c0-6 4.5-10.5 12-11-.5 7.5-5 12-11 12M6 17l6-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m7.5 14.5 3-3 2.5 2.5 4-4.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7 7 17M15.5 17H7V8.5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 16 6-6 4 4 8-8M15 6h6v6"/></symbol>
+  <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m3 8 6 6 4-4 8 8M15 18h6v-6"/></symbol>
+  <symbol id="i-receive" viewBox="0 0 24 24"><path d="M12 4v10M7.5 9.5 12 14l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z"/></symbol>
+  <symbol id="i-more-sq" viewBox="0 0 24 24"><path d="M7.5 12h.01M12 12h.01M16.5 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-more-v" viewBox="0 0 24 24"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7.5V6a2 2 0 0 0-2-2H6a2.5 2.5 0 0 0 0 5h13a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 20H6a2.5 2.5 0 0 1-2.5-2.5v-11"/><path d="M16.5 14.5h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5c.6 4.3 2.2 5.9 6.5 6.5-4.3.6-5.9 2.2-6.5 6.5-.6-4.3-2.2-5.9-6.5-6.5 4.3-.6 5.9-2.2 6.5-6.5z"/><path d="M18.5 15.5v4M16.5 17.5h4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 20V4M4.5 7.5 8 4l3.5 3.5M16 4v16M12.5 16.5 16 20l3.5-3.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11.5V5.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.5a1.5 1.5 0 0 1 3 0v3.5a6.5 6.5 0 0 1-6.5 6.5h-.6a6 6 0 0 1-4.6-2.2l-2.4-3a1.6 1.6 0 0 1 2.5-2.1L9 16"/></symbol>
+  <symbol id="i-chevrons-right" viewBox="0 0 24 24"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.9 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18 12 18a9 9 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-contactless" viewBox="0 0 24 24"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a9 9 0 0 1 0 12M15 3.5a13 13 0 0 1 0 17"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M10 5v14M14 5v14M5 10h5M14 10h5M5 14h5M14 14h5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 5.6 7M4 12.5A8 8 0 0 0 18.4 17"/><path d="M5 3.5V7.5h4M19 20.5v-4h-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11v3a6 6 0 0 1-1.5 4M8.5 9.5A4 4 0 0 1 16 11v2.5M5.8 6.8A8 8 0 0 1 20 11v2M4.2 10a8 8 0 0 0-.2 2v1.5M15.6 16.5c-.3 1.4-.9 2.7-1.7 3.8M8.5 13v1a3 3 0 0 1-.8 2"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3.5 20.5h17"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01" stroke-width="3"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3.5A8.5 8.5 0 1 0 20.5 12H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6l2-8H6.3"/><path d="M9.5 20h.01M17 20h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-cash-in" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M14 12H8M10.5 9.5 8 12l2.5 2.5M20.5 9h-3M20.5 15h-3"/></symbol>
+  <symbol id="i-cash-out" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M8 12h6M11.5 9.5 14 12l-2.5 2.5M3.5 9h3M3.5 15h3"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2 0 2.8 5 1.4 5 4 0 1.2-1.1 2-2.5 2-1.1 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3 2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.6c0 4.6 3.2 8.1 7.5 9.4 4.3-1.3 7.5-4.8 7.5-9.4V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2.2-2.5 3.8M12 17h.01"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4.5H18A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-3.5M10 16l4-4-4-4M14 12H4.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5.5h16M7 12h10M10 18.5h4"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M9 5.5h10.5A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5H9L3 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M12 8.5v12M12 8.5C10.5 4 6.5 4.5 7.5 7c.5 1.2 2.5 1.5 4.5 1.5zm0 0c1.5-4.5 5.5-4 4.5-1.5-.5 1.2-2.5 1.5-4.5 1.5z"/></symbol>
+</svg>
+
+<!-- KIT TOP BAR -->
+<header class="kit-top">
+  <div class="brand"><span class="brand-mark"><svg class="ic"><use href="#i-logo"/></svg></span><span>LUX mobile UI kit</span></div>
+  <nav class="kit-nav" id="kitNav" aria-label="Kit sections">
+    <a href="#guide">Guide</a><a href="#screens">Screens</a><a href="#colors">Colors</a><a href="#type">Typography</a><a href="#tokens">Tokens</a><a href="#icons">Icons</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#controls">Controls</a><a href="#badges">Badges</a><a href="#lists">Lists</a><a href="#cards">Cards</a><a href="#navigation">Navigation</a><a href="#charts">Charts</a><a href="#feedback">Feedback</a><a href="#illustrations">Illustrations</a><a href="#states">States</a>
+  </nav>
+  <span class="tag tag-lime no-dot">v1.0</span>
+</header>
+
+<main class="kit">
+
+<!-- ================================ GUIDE ================================ -->
+<section id="guide" class="sec" style="padding-top:8px">
+  <div class="hero">
+    <div class="hero-card">
+      <svg class="il hero-orb" viewBox="0 0 240 180" data-il-copy="ml-ai" aria-hidden="true"></svg>
+      <span class="tag tag-lime no-dot" style="margin-bottom:18px">Mobile banking design system</span>
+      <h1>Every screen,<br><span>one dark kit</span></h1>
+      <p class="lead">Tokens, components, nine reference screens and state illustrations for the mobile banking app. Any mobile screen built for this system follows this file.</p>
+      <div class="row gap-10 wrap" style="margin-top:26px">
+        <a class="btn btn-lime" href="#screens">View screens <svg class="ic ic-sm"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-dark" href="#colors">Color palette</a>
+      </div>
+    </div>
+    <div class="panel stack gap-12">
+      <div class="row gap-10"><span class="tile lime"><svg class="ic"><use href="#i-sparkle"/></svg></span><div><div style="font-size:14px;font-weight:500">How this file is read</div><div class="faint" style="font-size:12px">For developers and AI assistants</div></div></div>
+      <p class="muted" style="font-size:13px">The top of this file holds a design system directive and a JSON manifest (<code>#design-system-manifest</code>). When the file is attached to the project, tools and assistants read those rules first and build every mobile screen with them. It pairs with <code>ui-kit.html</code> for the web dashboard.</p>
+      <div class="grid grid-2">
+        <div class="rule-card rule-do"><h4><svg class="ic ic-sm"><use href="#i-check"/></svg>Do</h4><ul><li>Dark canvas, charcoal cards</li><li>Lime for one hero card</li><li>Green for confirm</li><li>Sentence case, Poppins</li></ul></div>
+        <div class="rule-card rule-dont"><h4><svg class="ic ic-sm"><use href="#i-x"/></svg>Don't</h4><ul><li>Bold (700+) text</li><li>Uppercase labels</li><li>Lime on every card</li><li>Light backgrounds</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ SCREENS ================================ -->
+<section id="screens" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow"><svg class="ic ic-sm"><use href="#i-phone"/></svg>Templates</span><h2 class="sec-title">Reference screens</h2><p class="sec-desc">Nine working screens built only from kit components. Scroll inside a phone, tap the bottom nav, toggle the card number, change chart ranges, swap coins, drag the swipe button, type a PIN, ask the assistant.</p></div>
+  <div class="phones">
+
+    <!-- 1 HOME -->
+    <div><div class="phone"><div class="screen">
+      <div class="m-top">
+        <span class="avatar">AR<span class="online"></span></span>
+        <div><div class="hello">Hello, Alex!</div><div class="sub">Welcome back</div></div>
+        <div class="row gap-8 ml-auto"><button class="ib" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button><button class="ib has-dot" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      </div>
+      <div class="m-group">
+        <div class="m-card">
+          <div class="row"><span class="card-label">Total balance</span><button class="ib ib-sm ib-plain ml-auto" aria-label="Open balance"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button></div>
+          <div class="bal num" style="margin-top:6px">$175,850<span class="dec">.11</span></div>
+          <div class="delta up" style="margin-top:8px"><svg class="ic"><use href="#i-trend-up"/></svg>+$5,863 <span class="muted">(+1.70%)</span></div>
+        </div>
+        <div class="actions">
+          <button class="action"><span class="ab"><svg class="ic"><use href="#i-receive"/></svg></span>Receive</button>
+          <button class="action"><span class="ab"><svg class="ic"><use href="#i-send"/></svg></span>Send</button>
+          <button class="action"><span class="ab"><svg class="ic"><use href="#i-more-sq"/></svg></span>More</button>
+        </div>
+      </div>
+      <div class="grid grid-2" style="gap:8px;margin-top:8px">
+        <div class="mini"><span class="sq"><svg class="ic"><use href="#i-wallet"/></svg></span><div><div class="lb">Expense</div><div class="v num">$24.6K</div></div></div>
+        <div class="mini"><span class="sq"><svg class="ic"><use href="#i-trend-up"/></svg></span><div><div class="lb">Portfolio</div><div class="v num">$9.8K</div></div></div>
+      </div>
+      <button class="insight" style="margin-top:8px" data-toast-msg="Opening AI insight"><span class="orb"><svg class="ic"><use href="#i-sparkle"/></svg></span><div><div class="t">AI insight</div><div class="s">Evaluate your spending patterns</div></div><svg class="ic ml-auto"><use href="#i-arrow-up-right"/></svg></button>
+      <div class="m-sheet"><div class="handle"></div>
+        <div class="m-sec" style="margin-top:4px"><h4>Recent activity</h4><button>See all</button></div>
+        <div class="list" data-txns="home"></div>
+      </div>
+    </div><div data-bnav="0"></div></div>
+    <div class="phone-cap"><div class="t">Home</div><div class="s">Balance group, quick actions, insight, activity sheet</div></div></div>
+
+    <!-- 2 WALLET -->
+    <div><div class="phone"><div class="screen">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Wallet details</span><button class="ib ml-auto" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      <div class="bank-card">
+        <div class="main">
+          <div class="net">LUX</div>
+          <div class="pan num"><span id="panText">**** **** **** 7984</span><button aria-label="Show card number" id="panToggle"><svg class="ic ic-sm"><use href="#i-eye-off"/></svg></button></div>
+          <div class="lb">Balance</div>
+          <div class="bal num" data-mask>$175,850.11</div>
+        </div>
+        <div class="side"><svg class="ic ic-lg"><use href="#i-contactless"/></svg><span class="chip"><svg class="ic ic-sm"><use href="#i-chip"/></svg></span></div>
+      </div>
+      <div class="m-card" style="margin-top:10px">
+        <div class="row"><span style="font-size:14px;font-weight:500">Your activity</span><div class="row gap-6 ml-auto"><button class="ib ib-sm" aria-label="Filter"><svg class="ic"><use href="#i-sliders"/></svg></button><button class="ib ib-sm" aria-label="Refresh"><svg class="ic"><use href="#i-refresh"/></svg></button></div></div>
+        <div style="font-size:30px;font-weight:500;margin-top:10px;letter-spacing:-.02em" class="num" id="actPct">+10.58%</div>
+        <div class="delta up"><svg class="ic"><use href="#i-trend-up"/></svg><span id="actAbs">+$5,863</span> <span class="muted">(+1.70%)</span></div>
+        <div class="sbars" id="monthBars" style="margin-top:14px"></div>
+      </div>
+      <div class="m-sec"><h4>Recent transaction</h4><button>See all</button></div>
+      <div class="list" data-txns="wallet"></div>
+    </div><div data-bnav="1"></div></div>
+    <div class="phone-cap"><div class="t">Wallet details</div><div class="s">Lime bank card, striped month bars</div></div></div>
+
+    <!-- 3 PORTFOLIO -->
+    <div><div class="phone"><div class="screen">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Portfolio</span><button class="ib ml-auto" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      <div class="m-card" style="overflow:hidden">
+        <div style="position:absolute;right:-30px;top:-40px;width:170px;height:170px;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent 60%);transform:rotate(35deg)"></div>
+        <div class="row"><span class="card-label">Total portfolio</span><button class="ib ib-sm ib-plain ml-auto" aria-label="Open"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button></div>
+        <div class="bal num" style="margin-top:6px">$254,415<span class="dec">.25</span></div>
+        <div class="delta down" style="margin-top:8px"><svg class="ic"><use href="#i-trend-down"/></svg>-$5,863 <span class="muted">(-1.70%)</span></div>
+      </div>
+      <div class="m-card" style="margin-top:8px;display:flex;align-items:center;gap:8px">
+        <div><div class="card-label">Available balance</div><div class="num" style="font-size:24px;font-weight:500;margin-top:4px">$12,345<span class="faint">.67</span></div></div>
+        <button class="btn btn-white btn-sm ml-auto" style="padding:0 12px" data-toast-msg="Deposit started"><svg class="ic ic-sm"><use href="#i-plus-circle"/></svg>Deposit</button>
+        <button class="ib ib-sm ib-plain" aria-label="More"><svg class="ic"><use href="#i-more-v"/></svg></button>
+      </div>
+      <div class="m-sec"><h4>Portfolio distribution</h4><button>See all</button></div>
+      <div class="list" id="distList"></div>
+    </div><div data-bnav="2"></div></div>
+    <div class="phone-cap"><div class="t">Portfolio</div><div class="s">Total, available balance, coin distribution</div></div></div>
+
+    <!-- 4 COIN DETAIL -->
+    <div><div class="phone"><div class="screen no-nav" style="padding-bottom:100px">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Bitcoin</span><button class="ib ml-auto" aria-label="Price alerts"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      <div class="m-card" style="padding:16px 0 10px">
+        <div class="row" style="padding:0 16px"><span style="color:var(--orange-500);font-size:13px;font-weight:500">BTC</span><div class="row gap-6 ml-auto"><button class="ib ib-xs" aria-label="Wallet"><svg class="ic"><use href="#i-wallet"/></svg></button><button class="ib ib-xs" aria-label="Details"><svg class="ic"><use href="#i-receipt"/></svg></button></div></div>
+        <div class="price num" style="padding:0 16px;margin-top:8px">$68,432.21</div>
+        <div class="delta up" style="padding:0 16px;margin-top:6px" id="coinDelta"><svg class="ic"><use href="#i-trend-up"/></svg><span>+2,543.21</span> <span class="muted">(3.86%)</span></div>
+        <svg viewBox="0 0 300 250" id="coinChart" style="width:100%;height:auto;display:block;margin-top:12px" aria-label="Bitcoin price chart"></svg>
+      </div>
+      <div class="tf" style="margin-top:10px" id="tfBar"><button class="is-active">D</button><button>W</button><button>M</button><button>6M</button><button>Y</button><button>All</button></div>
+      <div class="bottom-dock grid grid-2" style="gap:10px"><button class="btn btn-dark btn-lg" data-toast-msg="Sell order drafted">Sell</button><button class="btn btn-green btn-lg" data-toast-msg="Buy order drafted" data-toast-type="pos">Buy</button></div>
+    </div></div>
+    <div class="phone-cap"><div class="t">Coin detail</div><div class="s">Orange area chart, range tabs, buy and sell</div></div></div>
+
+    <!-- 5 SWAP -->
+    <div><div class="phone"><div class="screen no-nav">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Swap</span><button class="ib ml-auto" aria-label="More"><svg class="ic"><use href="#i-more-v"/></svg></button></div>
+      <div id="swapWrap">
+        <div class="swap-card" data-swap="0"></div>
+        <button class="swap-btn" id="swapBtn" aria-label="Swap direction"><svg class="ic"><use href="#i-swap"/></svg></button>
+        <div class="swap-card" data-swap="1"></div>
+      </div>
+      <div class="m-card" style="margin-top:14px;padding:12px 14px">
+        <div class="row" style="font-size:12px"><span class="faint">Network fee</span><span class="ml-auto num">$1.24</span></div>
+        <div class="row" style="font-size:12px;margin-top:6px"><span class="faint">Price impact</span><span class="ml-auto num" style="color:var(--green-400)">0.02%</span></div>
+      </div>
+      <div class="bottom-dock"><div class="swipe" id="swipe"><span class="fill"></span><span class="knob"><svg class="ic"><use href="#i-hand"/></svg></span><span class="lbl">Swap to continue</span><span class="end"><svg class="ic"><use href="#i-chevrons-right"/></svg></span></div></div>
+    </div></div>
+    <div class="phone-cap"><div class="t">Swap</div><div class="s">Coin selectors, swap toggle, swipe to confirm</div></div></div>
+
+    <!-- 6 SEND MONEY -->
+    <div><div class="phone"><div class="screen no-nav dot-grid">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Send money</span><button class="ib ml-auto" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      <div class="stack" style="align-items:center;margin-top:18px">
+        <span class="avatar avatar-xl v">MS</span>
+        <div class="faint" style="font-size:12px;margin-top:16px">Financial advisor</div>
+        <div style="font-size:15px;font-weight:500">Maya Santos</div>
+        <div class="num" style="font-size:34px;font-weight:500;letter-spacing:-.02em;margin-top:6px">$2,520.00</div>
+        <span class="chip" style="margin-top:10px;height:30px"><svg class="ic ic-sm"><use href="#i-edit"/></svg>Edit amount</span>
+      </div>
+      <div class="pay-sheet">
+        <div class="list">
+          <div class="sum-row"><span class="tile green"><svg class="ic"><use href="#i-send"/></svg></span><div class="txn-main"><div class="txn-name">Send amount</div><div class="txn-meta">11:22:33<i></i>2026-10-14</div></div><span class="amt pos num">$2,520.00</span></div>
+          <div class="sum-row"><span class="tile amber"><svg class="ic"><use href="#i-dollar"/></svg></span><div class="txn-main"><div class="txn-name">Transaction fee</div><div class="txn-meta">11:22:33<i></i>2026-10-14</div></div><span class="amt neg num">-$26.00</span></div>
+          <div class="sum-row"><span class="tile violet"><svg class="ic"><use href="#i-receive"/></svg></span><div class="txn-main"><div class="txn-name">Received amount</div><div class="txn-meta">11:22:33<i></i>2026-10-14</div></div><span class="amt pos num">$2,494.00</span></div>
+        </div>
+        <button class="btn btn-green btn-block btn-lg" style="margin-top:14px" id="confirmPay">Confirm payment</button>
+      </div>
+    </div></div>
+    <div class="phone-cap"><div class="t">Send money</div><div class="s">Payee, summary sheet, confirm</div></div></div>
+
+    <!-- 7 HISTORY -->
+    <div><div class="phone"><div class="screen">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Transaction history</span><button class="ib ml-auto" aria-label="More"><svg class="ic"><use href="#i-more-v"/></svg></button></div>
+      <div class="segmented" id="histTabs"><button class="is-active" data-f="all">All</button><button data-f="received">Received</button><button data-f="sent">Sent</button><button data-f="swap">Swap</button></div>
+      <div class="list" style="margin-top:12px" data-txns="history" id="histList"></div>
+      <div class="empty" id="histEmpty" hidden style="margin-top:30px"><div class="empty-title">Nothing here yet</div><p class="empty-text">Transactions of this type will show up here.</p></div>
+    </div><div data-bnav="1"></div></div>
+    <div class="phone-cap"><div class="t">Transaction history</div><div class="s">Filter tabs, full list</div></div></div>
+
+    <!-- 8 AI ASSISTANT -->
+    <div><div class="phone"><div class="screen no-nav" style="padding-bottom:96px" id="aiScreen">
+      <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">LUX AI</span><button class="ib ml-auto" aria-label="More"><svg class="ic"><use href="#i-more-v"/></svg></button></div>
+      <svg class="il" viewBox="0 0 240 180" data-il-copy="ml-ai" style="width:200px;height:150px;margin:0 auto"></svg>
+      <div style="font-size:19px;font-weight:400;line-height:1.3;margin-top:10px">I am here to simplify your banking.</div>
+      <div class="faint" style="font-size:12px;margin-top:4px">How can I help you?</div>
+      <div class="hscroll" style="margin-top:14px">
+        <button class="ai-chip" data-ask="How much did I spend on food this month?"><div class="h"><i style="background:var(--violet-500)"><svg class="ic" style="width:11px;height:11px;color:#fff"><use href="#i-pie"/></svg></i>Expense tracking</div><p>How much did I spend on food this month?</p></button>
+        <button class="ai-chip" data-ask="Set up a savings goal for $5,000 in BTC."><div class="h"><i style="background:var(--blue-500)"><svg class="ic" style="width:11px;height:11px;color:#fff"><use href="#i-target"/></svg></i>Savings &amp; goals</div><p>Set up a savings goal for $5,000 in BTC.</p></button>
+        <button class="ai-chip" data-ask="Am I on track with my monthly budget?"><div class="h"><i style="background:var(--amber-500)"><svg class="ic" style="width:11px;height:11px;color:var(--ink)"><use href="#i-wallet"/></svg></i>Budget</div><p>Am I on track with my monthly budget?</p></button>
+      </div>
+      <div class="stack gap-8" id="chat" style="margin-top:14px"></div>
+      <div class="bottom-dock"><form class="composer" id="composer"><input placeholder="Message LUX AI" aria-label="Message"><button type="button" class="ib ib-sm ib-plain" aria-label="Voice"><svg class="ic"><use href="#i-mic"/></svg></button><button class="ib ib-lime" aria-label="Send"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button></form></div>
+    </div></div>
+    <div class="phone-cap"><div class="t">AI assistant</div><div class="s">Orb, prompt cards, chat, composer</div></div></div>
+
+    <!-- 9 PIN -->
+    <div><div class="phone"><div class="screen no-nav">
+      <div class="stack" style="align-items:center;text-align:center;margin-top:30px">
+        <span class="brand-mark" style="width:56px;height:56px"><svg class="ic ic-lg"><use href="#i-logo"/></svg></span>
+        <div style="font-size:19px;font-weight:500;margin-top:18px">Welcome back, Alex</div>
+        <div class="faint" style="font-size:12px;margin-top:4px">Enter your 6 digit passcode</div>
+        <div class="pin-dots" id="pinDots" style="margin-top:28px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="btn btn-ghost btn-xs" style="margin-top:18px">Forgot passcode?</button>
+      </div>
+      <div class="keypad" id="pinPad" style="position:absolute;left:22px;right:22px;bottom:40px"></div>
+    </div></div>
+    <div class="phone-cap"><div class="t">Passcode</div><div class="s">PIN dots, keypad, biometric key. Try 123456</div></div></div>
+
+  </div>
+</section>
+
+<!-- ================================ COLORS ================================ -->
+<section id="colors" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Foundations</span><h2 class="sec-title">Color palette</h2><p class="sec-desc">Rendered from the JSON manifest, so the docs and the rules never drift. Click a color to copy it.</p></div>
+  <div class="panel" id="palette"></div>
+  <div class="panel"><span class="demo-label">Gradients</span><div class="grid grid-4" id="gradients"></div></div>
+</section>
+
+<!-- ================================ TYPOGRAPHY ================================ -->
+<section id="type" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Foundations</span><h2 class="sec-title">Typography</h2><p class="sec-desc">Poppins only. Medium for balances and titles, light for large entry amounts, regular for copy. Semibold is the ceiling. Never bold, never uppercase.</p></div>
+  <div class="grid grid-4">
+    <div class="weight-card"><div class="aa" style="font-weight:300">Aa</div><div style="font-size:13px;font-weight:500;margin-top:12px">Light 300</div><div class="faint" style="font-size:12px">Entry amounts, keypad</div></div>
+    <div class="weight-card"><div class="aa" style="font-weight:400">Aa</div><div style="font-size:13px;font-weight:500;margin-top:12px">Regular 400</div><div class="faint" style="font-size:12px">Body, prices, captions</div></div>
+    <div class="weight-card"><div class="aa" style="font-weight:500">Aa</div><div style="font-size:13px;font-weight:500;margin-top:12px">Medium 500</div><div class="faint" style="font-size:12px">Balances, titles, rows</div></div>
+    <div class="weight-card"><div class="aa" style="font-weight:600">Aa</div><div style="font-size:13px;font-weight:500;margin-top:12px">Semibold 600</div><div class="faint" style="font-size:12px">Max emphasis, rare</div></div>
+  </div>
+  <div class="panel" id="typeScale"></div>
+</section>
+
+<!-- ================================ TOKENS ================================ -->
+<section id="tokens" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Foundations</span><h2 class="sec-title">Spacing, radius and safe areas</h2><p class="sec-desc">4px grid. Rounded everywhere. Screens keep 54px clear at the top and 110px at the bottom for the floating nav.</p></div>
+  <div class="grid grid-3">
+    <div class="panel"><span class="demo-label">Spacing</span><div id="spaceScale"></div></div>
+    <div class="panel"><span class="demo-label">Radius</span>
+      <div class="grid grid-3">
+        <div><div class="radius-box" style="border-radius:12px">12</div><div class="faint" style="font-size:11px;margin-top:6px">tile</div></div>
+        <div><div class="radius-box" style="border-radius:16px">16</div><div class="faint" style="font-size:11px;margin-top:6px">row, input</div></div>
+        <div><div class="radius-box" style="border-radius:22px">22</div><div class="faint" style="font-size:11px;margin-top:6px">card</div></div>
+        <div><div class="radius-box" style="border-radius:28px 28px 6px 6px">28</div><div class="faint" style="font-size:11px;margin-top:6px">sheet</div></div>
+        <div><div class="radius-box" style="border-radius:999px">pill</div><div class="faint" style="font-size:11px;margin-top:6px">buttons</div></div>
+        <div><div class="radius-box" style="border-radius:50%;aspect-ratio:1;height:auto">50%</div><div class="faint" style="font-size:11px;margin-top:6px">icon btn</div></div>
+      </div></div>
+    <div class="panel"><span class="demo-label">Surface layers</span>
+      <div class="stack gap-8">
+        <div style="padding:12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:12px">bg · canvas
+          <div style="padding:12px;border-radius:14px;background:var(--s1);border:1px solid var(--line);margin-top:8px">s1 · cards, sheets
+            <div style="padding:12px;border-radius:12px;background:var(--s2);border:1px solid var(--line);margin-top:8px">s2 · rows, inputs
+              <div style="padding:10px;border-radius:10px;background:var(--s3);margin-top:8px">s3 · tiles, chips</div></div></div></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ================================ ICONS ================================ -->
+<section id="icons" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Foundations</span><h2 class="sec-title">Icons</h2><p class="sec-desc">24px grid, 1.7px stroke, round caps. <code>&lt;svg class="ic"&gt;&lt;use href="#i-name"/&gt;&lt;/svg&gt;</code>. Click to copy.</p></div>
+  <div class="panel"><div class="icon-grid" id="iconGrid"></div></div>
+</section>
+
+<!-- ================================ BUTTONS ================================ -->
+<section id="buttons" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Buttons</h2><p class="sec-desc">Fully rounded. Green confirms money movement, lime highlights, dark for secondary, white for compact inline actions.</p></div>
+  <div class="panel">
+    <span class="demo-label">Variants</span>
+    <div class="demo-row"><button class="btn btn-green">Confirm payment</button><button class="btn btn-lime">Get started</button><button class="btn btn-dark">Sell</button><button class="btn btn-white"><svg class="ic ic-sm"><use href="#i-plus-circle"/></svg>Deposit</button><button class="btn btn-outline">Outline</button><button class="btn btn-ghost">Cancel</button><button class="btn btn-danger">Freeze card</button></div>
+    <span class="demo-label">Sizes and states</span>
+    <div class="demo-row"><button class="btn btn-green btn-xs">Extra small</button><button class="btn btn-green btn-sm">Small</button><button class="btn btn-green">Default</button><button class="btn btn-green btn-lg">Large</button><button class="btn btn-green" id="loadBtn">Pay now</button><button class="btn btn-green" disabled>Disabled</button></div>
+    <span class="demo-label">Icon buttons</span>
+    <div class="demo-row"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><button class="ib has-dot" aria-label="Alerts"><svg class="ic"><use href="#i-bell"/></svg></button><button class="ib ib-white" aria-label="Swap"><svg class="ic"><use href="#i-swap"/></svg></button><button class="ib ib-lime" aria-label="Send"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button><button class="ib ib-green" aria-label="Add"><svg class="ic"><use href="#i-plus"/></svg></button><button class="ib ib-ink" aria-label="Insight" style="box-shadow:0 0 0 1px var(--line)"><svg class="ic"><use href="#i-sparkle"/></svg></button><button class="ib ib-sm" aria-label="Filter"><svg class="ic"><use href="#i-sliders"/></svg></button><button class="ib ib-xs" aria-label="Wallet"><svg class="ic"><use href="#i-wallet"/></svg></button><button class="ib ib-plain" aria-label="More"><svg class="ic"><use href="#i-more-v"/></svg></button><button class="fab" aria-label="Ask AI"><svg class="ic"><use href="#i-sparkle"/></svg></button></div>
+    <span class="demo-label">Quick actions</span>
+    <div class="actions" style="max-width:340px;margin:0"><button class="action"><span class="ab"><svg class="ic"><use href="#i-receive"/></svg></span>Receive</button><button class="action"><span class="ab"><svg class="ic"><use href="#i-send"/></svg></span>Send</button><button class="action"><span class="ab"><svg class="ic"><use href="#i-more-sq"/></svg></span>More</button></div>
+    <span class="demo-label">Swipe to confirm (drag the hand)</span>
+    <div style="max-width:340px"><div class="swipe" id="swipe2"><span class="fill"></span><span class="knob"><svg class="ic"><use href="#i-hand"/></svg></span><span class="lbl">Slide to pay $2,520</span><span class="end"><svg class="ic"><use href="#i-chevrons-right"/></svg></span></div></div>
+    <span class="demo-label">Decision pair</span>
+    <div class="grid grid-2" style="max-width:340px;gap:10px"><button class="btn btn-dark btn-lg">Sell</button><button class="btn btn-green btn-lg">Buy</button></div>
+  </div>
+</section>
+
+<!-- ================================ INPUTS ================================ -->
+<section id="inputs" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Inputs and entry</h2><p class="sec-desc">Dark fields on s2, lime focus ring. Money is typed on a keypad, codes in boxes.</p></div>
+  <div class="grid grid-3">
+    <div class="panel stack gap-12">
+      <label class="field"><span class="field-label">Full name</span><input class="input" placeholder="Alex Rivera"></label>
+      <label class="field"><span class="field-label">Search</span><div class="input-wrap"><svg class="ic"><use href="#i-search"/></svg><input class="input input-pill" placeholder="Search coins, people…"></div></label>
+      <label class="field"><span class="field-label">Amount</span><div class="input-wrap"><svg class="ic"><use href="#i-dollar"/></svg><input class="input has-suffix num" value="250.00"><span class="suffix"><span class="tag tag-neu no-dot">USD</span></span></div><span class="field-help">Available $12,345.67</span></label>
+      <label class="field is-error"><span class="field-label">Recipient</span><div class="input-wrap"><svg class="ic"><use href="#i-user"/></svg><input class="input" value="@unknown"></div><span class="field-help">We couldn't find this user.</span></label>
+      <label class="field is-success"><span class="field-label">Email</span><div class="input-wrap"><svg class="ic"><use href="#i-mail"/></svg><input class="input" value="alex@mail.com"></div><span class="field-help">Email verified.</span></label>
+      <label class="field"><span class="field-label">Currency</span><select class="input"><option>USD · US dollar</option><option>EUR · Euro</option><option>BTC · Bitcoin</option></select></label>
+    </div>
+    <div class="panel stack gap-12">
+      <span class="demo-label" style="margin:0">Amount entry</span>
+      <div class="demo-surface">
+        <div class="amount-input num"><span class="cur">$</span><span id="amtVal">250</span><span class="caret"></span></div>
+        <div class="quick-amts"><button class="chip" data-amt="50">$50</button><button class="chip" data-amt="100">$100</button><button class="chip" data-amt="500">$500</button><button class="chip" data-amt="1000">$1,000</button></div>
+        <div class="keypad" id="amtPad" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div class="panel stack gap-12">
+      <span class="demo-label" style="margin:0">Verification code</span>
+      <div class="otp" id="otp"><input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input maxlength="1" inputmode="numeric" aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input maxlength="1" inputmode="numeric" aria-label="Digit 4"><input maxlength="1" inputmode="numeric" aria-label="Digit 5"><input maxlength="1" inputmode="numeric" aria-label="Digit 6"></div>
+      <span class="field-help">Code sent to +1 ••• ••• 4821 · <a href="#inputs">Resend in 0:42</a></span>
+      <span class="demo-label" style="margin:12px 0 0">Note</span>
+      <textarea class="input" placeholder="What's this for?"></textarea>
+      <span class="demo-label" style="margin:12px 0 0">Chat composer</span>
+      <div class="composer"><input placeholder="Message LUX AI" aria-label="Message"><button class="ib ib-sm ib-plain" aria-label="Voice"><svg class="ic"><use href="#i-mic"/></svg></button><button class="ib ib-lime" aria-label="Send"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ CONTROLS ================================ -->
+<section id="controls" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Selection controls</h2><p class="sec-desc">Green for on states that affect money, lime for preferences. Segmented tabs filter lists.</p></div>
+  <div class="grid grid-4">
+    <div class="panel stack gap-12"><span class="demo-label" style="margin:0">Switch</span>
+      <label class="switch"><input type="checkbox" checked><span class="track"></span>Card active</label>
+      <label class="switch lime"><input type="checkbox" checked><span class="track"></span>Face ID</label>
+      <label class="switch"><input type="checkbox"><span class="track"></span>Round-up savings</label>
+      <label class="switch"><input type="checkbox" disabled><span class="track"></span>Disabled</label></div>
+    <div class="panel stack gap-12"><span class="demo-label" style="margin:0">Checkbox</span>
+      <label class="check"><input type="checkbox" checked>Payment alerts</label>
+      <label class="check"><input type="checkbox">Weekly report</label>
+      <label class="check"><input type="checkbox" checked>Price alerts</label>
+      <label class="check"><input type="checkbox" disabled>Disabled</label></div>
+    <div class="panel stack gap-12"><span class="demo-label" style="margin:0">Radio</span>
+      <label class="radio"><input type="radio" name="sp" checked>Standard · free</label>
+      <label class="radio"><input type="radio" name="sp">Instant · $1.50</label>
+      <label class="radio"><input type="radio" name="sp">Scheduled</label>
+      <label class="radio"><input type="radio" name="sp" disabled>Disabled</label></div>
+    <div class="panel stack gap-12"><span class="demo-label" style="margin:0">Segmented, chips, range</span>
+      <div class="segmented" data-seg><button class="is-active">All</button><button>Received</button><button>Sent</button></div>
+      <div class="segmented lime" data-seg><button>Card</button><button class="is-active">Bank</button><button>Crypto</button></div>
+      <div class="row gap-6 wrap" data-chips><button class="chip is-selected">All</button><button class="chip">Food</button><button class="chip">Travel</button><button class="chip">Bills</button></div>
+      <div class="field"><span class="field-label row">Daily limit<span class="ml-auto num" id="rangeVal" style="color:var(--text)">$1,500</span></span><input type="range" class="range" id="range" min="0" max="5000" step="100" value="1500"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ BADGES ================================ -->
+<section id="badges" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Tags, deltas, coins and avatars</h2><p class="sec-desc">Soft tinted tags with a dot. Deltas pair an arrow with a signed value.</p></div>
+  <div class="panel">
+    <span class="demo-label">Status tags</span>
+    <div class="demo-row"><span class="tag tag-pos">Received</span><span class="tag tag-neg">Sent</span><span class="tag tag-warn">Pending</span><span class="tag tag-info">Exchange</span><span class="tag tag-lime">Cashback</span><span class="tag tag-neu">Scheduled</span><span class="tag tag-solid no-dot">New</span><span class="count">3</span><span class="count dark">12</span><span class="count red">!</span></div>
+    <span class="demo-label">Deltas and amounts</span>
+    <div class="demo-row"><span class="delta up"><svg class="ic"><use href="#i-trend-up"/></svg>+$5,863 <span class="muted">(+1.70%)</span></span><span class="delta down"><svg class="ic"><use href="#i-trend-down"/></svg>-$5,863 <span class="muted">(-1.70%)</span></span><span class="amt pos">+250.98 USD</span><span class="amt neg">-150.00 USD</span><span class="chart-pill">$120</span></div>
+    <span class="demo-label">Coins and tiles</span>
+    <div class="demo-row"><span class="coin btc">₿</span><span class="coin eth">Ξ</span><span class="coin sol">S</span><span class="coin bnb">B</span><span class="coin usd">$</span><span class="coin coin-lg btc">₿</span>
+      <span class="tile lime"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="tile soft-green green"><svg class="ic"><use href="#i-cash-in"/></svg></span><span class="tile soft-red red"><svg class="ic"><use href="#i-cash-out"/></svg></span><span class="tile violet"><svg class="ic"><use href="#i-edit"/></svg></span><span class="tile amber"><svg class="ic"><use href="#i-swap"/></svg></span><span class="tile cyan"><svg class="ic"><use href="#i-play"/></svg></span><span class="tile blue"><svg class="ic"><use href="#i-bank"/></svg></span></div>
+    <span class="demo-label">Avatars</span>
+    <div class="demo-row"><span class="avatar avatar-sm">AR</span><span class="avatar">AR<span class="online"></span></span><span class="avatar v">MS</span><span class="avatar o">JK</span><span class="avatar c">TL</span><span class="avatar g">+4</span><div class="avatar-stack"><span class="avatar avatar-sm">AR</span><span class="avatar avatar-sm v">MS</span><span class="avatar avatar-sm o">JK</span><span class="avatar avatar-sm g">+2</span></div><span class="avatar avatar-xl v">MS</span></div>
+  </div>
+</section>
+
+<!-- ================================ LISTS ================================ -->
+<section id="lists" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Lists and rows</h2><p class="sec-desc">Transaction rows: tile, name, time · date, signed amount, status. Settings rows group into one rounded block.</p></div>
+  <div class="grid grid-3">
+    <div class="panel"><span class="demo-label">Transactions</span><div class="list" data-txns="lists"></div></div>
+    <div class="panel"><span class="demo-label">Holdings</span><div class="list" id="holdList"></div></div>
+    <div class="panel"><span class="demo-label">Settings</span>
+      <div class="group-list">
+        <div class="setting"><span class="tile lime"><svg class="ic"><use href="#i-fingerprint"/></svg></span><div style="flex:1"><div class="t">Face ID and passcode</div><div class="s">Required to open the app</div></div><label class="switch lime"><input type="checkbox" checked><span class="track"></span></label></div>
+        <div class="setting"><span class="tile"><svg class="ic"><use href="#i-bell"/></svg></span><div style="flex:1"><div class="t">Notifications</div><div class="s">Payments, prices, security</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></div>
+        <div class="setting"><span class="tile"><svg class="ic"><use href="#i-globe"/></svg></span><div style="flex:1"><div class="t">Language</div><div class="s">English</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></div>
+        <div class="setting"><span class="tile"><svg class="ic"><use href="#i-help"/></svg></span><div style="flex:1"><div class="t">Help center</div><div class="s">Chat with support</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></div>
+        <div class="setting"><span class="tile red"><svg class="ic"><use href="#i-logout"/></svg></span><div style="flex:1"><div class="t" style="color:var(--red-400)">Sign out</div></div></div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ================================ CARDS ================================ -->
+<section id="cards" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Cards</h2><p class="sec-desc">Charcoal by default. Lime is the hero: one per screen.</p></div>
+  <div class="grid grid-3">
+    <div class="stack gap-12">
+      <div class="bank-card"><div class="main"><div class="net">LUX</div><div class="pan num">**** **** **** 7984</div><div class="lb">Balance</div><div class="bal num">$175,850.11</div></div><div class="side"><svg class="ic ic-lg"><use href="#i-contactless"/></svg><span class="chip"><svg class="ic ic-sm"><use href="#i-chip"/></svg></span></div></div>
+      <div class="bank-card dark"><div class="main"><div class="net">LUX <span class="faint" style="font-size:11px;font-style:normal;font-weight:400">virtual</span></div><div class="pan num">**** **** **** 2210</div><div class="lb">Balance</div><div class="bal num">$3,120.40</div></div><div class="side"><svg class="ic ic-lg"><use href="#i-contactless"/></svg><span class="chip"><svg class="ic ic-sm"><use href="#i-chip"/></svg></span></div></div>
+    </div>
+    <div class="stack gap-12">
+      <div class="m-card"><div class="row"><span class="card-label">Total balance</span><button class="ib ib-sm ib-plain ml-auto" aria-label="Open"><svg class="ic"><use href="#i-arrow-up-right"/></svg></button></div><div class="bal num" style="margin-top:6px">$175,850<span class="dec">.11</span></div><div class="delta up" style="margin-top:8px"><svg class="ic"><use href="#i-trend-up"/></svg>+$5,863 <span class="muted">(+1.70%)</span></div></div>
+      <div class="grid grid-2" style="gap:8px"><div class="mini"><span class="sq"><svg class="ic"><use href="#i-wallet"/></svg></span><div><div class="lb">Expense</div><div class="v">$24.6K</div></div></div><div class="mini"><span class="sq"><svg class="ic"><use href="#i-trend-up"/></svg></span><div><div class="lb">Portfolio</div><div class="v">$9.8K</div></div></div></div>
+      <button class="insight"><span class="orb"><svg class="ic"><use href="#i-sparkle"/></svg></span><div><div class="t">AI insight</div><div class="s">Evaluate your spending patterns</div></div><svg class="ic ml-auto"><use href="#i-arrow-up-right"/></svg></button>
+    </div>
+    <div class="stack gap-12">
+      <div class="m-card"><div class="row gap-10"><span class="tile lime"><svg class="ic"><use href="#i-target"/></svg></span><div><div style="font-size:13px;font-weight:500">New laptop</div><div class="faint" style="font-size:11px">Savings goal · Dec 20</div></div><span class="tag tag-lime ml-auto">62%</span></div><div class="num" style="font-size:22px;font-weight:500;margin-top:12px">$1,240 <span class="faint" style="font-size:13px;font-weight:400">of $2,000</span></div><div class="progress striped" style="margin-top:10px"><i style="width:62%"></i></div></div>
+      <div class="m-card"><div class="row gap-10"><span class="tile amber"><svg class="ic"><use href="#i-pie"/></svg></span><div><div style="font-size:13px;font-weight:500">Monthly budget</div><div class="faint" style="font-size:11px">$3,180 left of $5,000</div></div></div><div class="progress" style="margin-top:12px"><i style="width:36%"></i></div><div class="row faint" style="font-size:11px;margin-top:8px"><span>Food 18%</span><span class="ml-auto">Bills 12%</span></div></div>
+      <div class="m-card" style="background:radial-gradient(240px 140px at 100% 0%,rgba(154,229,43,.25),transparent 70%),var(--grad-card)"><div class="row gap-10"><span class="tile lime"><svg class="ic"><use href="#i-gift"/></svg></span><div style="flex:1"><div style="font-size:13px;font-weight:500">Invite friends, get $25</div><div class="faint" style="font-size:11px">For each friend who signs up</div></div><button class="btn btn-lime btn-xs">Invite</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ NAVIGATION ================================ -->
+<section id="navigation" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Navigation</h2><p class="sec-desc">Floating bottom pill with the active tab expanded in green, plus the AI action. Top bars center the title between circular buttons.</p></div>
+  <div class="grid grid-2">
+    <div class="panel"><span class="demo-label">Bottom navigation (tap to switch)</span>
+      <div class="demo-surface" style="position:relative;height:110px;overflow:hidden"><div data-bnav="0" data-bnav-static></div></div>
+      <span class="demo-label" style="margin-top:22px">Top bars</span>
+      <div class="demo-surface stack gap-12">
+        <div class="m-top" style="margin:0"><span class="avatar">AR</span><div><div class="hello">Hello, Alex!</div><div class="sub">Welcome back</div></div><div class="row gap-8 ml-auto"><button class="ib" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button><button class="ib has-dot" aria-label="Alerts"><svg class="ic"><use href="#i-bell"/></svg></button></div></div>
+        <div class="m-top" style="margin:0"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Wallet details</span><button class="ib ml-auto" aria-label="Alerts"><svg class="ic"><use href="#i-bell"/></svg></button></div>
+      </div></div>
+    <div class="panel"><span class="demo-label">Tabs and section heads</span>
+      <div class="segmented" data-seg><button class="is-active">All</button><button>Received</button><button>Sent</button><button>Swap</button></div>
+      <div class="segmented subtle inline" data-seg style="margin-top:12px"><button class="is-active">Overview</button><button>Activity</button><button>Cards</button></div>
+      <div class="tf" data-seg style="margin-top:12px;max-width:320px"><button class="is-active">D</button><button>W</button><button>M</button><button>6M</button><button>Y</button><button>All</button></div>
+      <div class="m-sec"><h4>Recent activity</h4><button>See all</button></div>
+      <span class="demo-label" style="margin-top:12px">Steps</span>
+      <div class="row gap-6"><span style="flex:1;height:4px;border-radius:4px;background:var(--lime-400)"></span><span style="flex:1;height:4px;border-radius:4px;background:var(--lime-400)"></span><span style="flex:1;height:4px;border-radius:4px;background:var(--s4)"></span><span class="faint" style="font-size:11px;margin-left:8px">Step 2 of 3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ CHARTS ================================ -->
+<section id="charts" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Charts and progress</h2><p class="sec-desc">Striped charcoal bars with one green highlight; orange area for bitcoin price; lime for allocation and goals.</p></div>
+  <div class="grid grid-3">
+    <div class="m-card"><div class="row"><span style="font-size:14px;font-weight:500">Spending by month</span><span class="tag tag-pos ml-auto">+10.58%</span></div><div class="sbars" id="monthBars2" style="margin-top:16px"></div></div>
+    <div class="m-card"><div class="row"><span style="font-size:14px;font-weight:500">Allocation</span><span class="faint ml-auto" style="font-size:12px">$254K</span></div>
+      <div class="row gap-16" style="margin-top:14px"><svg viewBox="0 0 140 140" id="donut" style="width:130px;height:130px;transform:rotate(-90deg);flex:none"></svg><div class="legend" id="donutLegend" style="flex:1"></div></div></div>
+    <div class="m-card"><div class="row"><span style="font-size:14px;font-weight:500">Watchlist</span></div>
+      <div class="stack gap-10" style="margin-top:12px" id="sparkList"></div></div>
+  </div>
+  <div class="panel"><div class="grid grid-4">
+    <div><span class="demo-label">Lime progress</span><div class="progress"><i style="width:62%"></i></div></div>
+    <div><span class="demo-label">Striped goal</span><div class="progress striped"><i style="width:78%"></i></div></div>
+    <div><span class="demo-label">Over budget</span><div class="progress red"><i style="width:100%"></i></div></div>
+    <div><span class="demo-label">Ring</span><svg viewBox="0 0 48 48" width="56" height="56" style="transform:rotate(-90deg)"><circle cx="24" cy="24" r="20" fill="none" stroke="#212522" stroke-width="5"/><circle cx="24" cy="24" r="20" fill="none" stroke="url(#ml-lime)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="40"/></svg></div>
+  </div></div>
+</section>
+
+<!-- ================================ FEEDBACK ================================ -->
+<section id="feedback" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Components</span><h2 class="sec-title">Feedback and overlays</h2><p class="sec-desc">Top banners and toasts for results, bottom sheets for choices, dialogs for irreversible actions, skeletons while loading.</p></div>
+  <div class="grid grid-3">
+    <div>
+      <div class="phone" id="ovPhone" style="margin:10px auto"><div class="screen no-nav">
+        <div class="m-top"><button class="ib" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><span class="m-title">Card settings</span></div>
+        <div class="bank-card dark"><div class="main"><div class="net">LUX</div><div class="pan num">**** **** **** 7984</div><div class="lb">Balance</div><div class="bal num">$175,850.11</div></div><div class="side"><svg class="ic ic-lg"><use href="#i-contactless"/></svg><span class="chip"><svg class="ic ic-sm"><use href="#i-chip"/></svg></span></div></div>
+        <div class="stack gap-8" style="margin-top:14px">
+          <button class="btn btn-dark btn-block" data-ov="sheet">Open bottom sheet</button>
+          <button class="btn btn-danger btn-block" data-ov="dialog">Freeze card (dialog)</button>
+          <button class="btn btn-dark btn-block" data-ov="toast">Show top banner</button>
+        </div>
+        <div class="m-sec"><h4>Loading rows</h4></div>
+        <div class="list">${0}</div>
+      </div>
+      <div class="m-toast" id="ovToast"><span class="tile soft-green green" style="width:32px;height:32px"><svg class="ic ic-sm"><use href="#i-check"/></svg></span><div style="flex:1"><div style="font-weight:500">Payment received</div><div class="faint" style="font-size:11px">+$250.98 from Maya Santos</div></div><span class="faint" style="font-size:10px">now</span></div>
+      <div class="scrim" id="ovScrim"></div>
+      <div class="sheet" id="ovSheet"><div class="handle"></div>
+        <div style="font-size:16px;font-weight:500;margin-bottom:12px">Add money</div>
+        <div class="list">
+          <button class="setting" style="text-align:left;color:inherit;cursor:pointer"><span class="tile lime"><svg class="ic"><use href="#i-bank"/></svg></span><div style="flex:1"><div class="t">Bank transfer</div><div class="s">1–2 business days · free</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></button>
+          <button class="setting" style="text-align:left;color:inherit;cursor:pointer"><span class="tile blue"><svg class="ic"><use href="#i-card"/></svg></span><div style="flex:1"><div class="t">Debit card</div><div class="s">Instant · 1.5% fee</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></button>
+          <button class="setting" style="text-align:left;color:inherit;cursor:pointer"><span class="tile orange"><svg class="ic"><use href="#i-swap"/></svg></span><div style="flex:1"><div class="t">From crypto</div><div class="s">Swap any coin to USD</div></div><svg class="ic ic-sm faint"><use href="#i-chev-right"/></svg></button>
+        </div>
+        <button class="btn btn-ghost btn-block" style="margin-top:10px" data-ov-close>Cancel</button>
+      </div>
+      <div class="m-dialog" id="ovDialog">
+        <span class="tile soft-red red" style="width:52px;height:52px;border-radius:50%;margin:0 auto"><svg class="ic ic-lg"><use href="#i-lock"/></svg></span>
+        <div style="font-size:17px;font-weight:500;margin-top:14px">Freeze this card?</div>
+        <p class="muted" style="font-size:12.5px;margin-top:6px">Payments with card ending 7984 will be declined until you unfreeze it.</p>
+        <div class="grid grid-2" style="gap:8px;margin-top:18px"><button class="btn btn-dark" data-ov-close>Cancel</button><button class="btn btn-danger" id="freezeBtn">Freeze</button></div>
+      </div>
+      <div class="island"></div><div class="home-ind"></div></div>
+    </div>
+    <div class="stack gap-12" style="grid-column:span 2">
+      <div class="panel stack gap-10"><span class="demo-label" style="margin:0">Alerts</span>
+        <div class="alert pos"><svg class="ic"><use href="#i-check-circle"/></svg><div><div class="alert-title">Transfer complete</div>$2,494.00 arrived in Maya's account.</div></div>
+        <div class="alert warn"><svg class="ic"><use href="#i-alert"/></svg><div><div class="alert-title">84% of food budget used</div>You have $96 left until Nov 1.</div></div>
+        <div class="alert neg"><svg class="ic"><use href="#i-x"/></svg><div><div class="alert-title">Card payment declined</div>Not enough balance for $150.00.</div><button class="ib ib-xs ib-plain ml-auto" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div class="alert info"><svg class="ic"><use href="#i-info"/></svg><div><div class="alert-title">New login on iPhone 16</div>If this wasn't you, freeze your card.</div></div>
+        <div class="alert lime"><svg class="ic"><use href="#i-sparkle"/></svg><div><div class="alert-title">You saved $240 this month</div>Round-ups moved spare change to your goal.</div></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel"><span class="demo-label">Toasts</span><div class="demo-row"><button class="btn btn-dark btn-sm" data-toast-msg="Payment sent · $2,494.00" data-toast-type="pos">Success</button><button class="btn btn-dark btn-sm" data-toast-msg="Payment failed. Try again." data-toast-type="neg">Error</button><button class="btn btn-dark btn-sm" data-toast-msg="AI found 3 subscriptions to review" data-toast-type="lime">Insight</button></div>
+          <span class="demo-label" style="margin-top:22px">Loaders</span><div class="demo-row"><span class="spinner" style="color:var(--lime-400)"></span><span class="dots"><i></i><i></i><i></i></span><button class="btn btn-green btn-sm"><span class="spinner" style="width:14px;height:14px"></span>Processing</button></div></div>
+        <div class="panel"><div class="row" style="margin-bottom:12px"><span class="demo-label" style="margin:0">Skeleton</span><button class="btn btn-ghost btn-xs ml-auto" id="reloadSk"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Reload</button></div><div id="skHost"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================ ILLUSTRATIONS ================================ -->
+<section id="illustrations" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Illustrations</span><h2 class="sec-title">State illustrations</h2><p class="sec-desc">Smoked glass tiles with lime light and a soft floor glow. Inline SVG, 240 × 180 viewBox, gradients shared from the sprite.</p></div>
+  <div class="grid grid-5" id="ilGrid">
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Loading">
+      <ellipse cx="124" cy="160" rx="70" ry="9" fill="url(#ml-floor)"/><circle cx="124" cy="86" r="70" fill="url(#ml-glow)"/>
+      <rect x="62" y="52" width="88" height="88" rx="22" fill="url(#ml-glass2)" stroke="url(#ml-edge)" transform="rotate(-12 106 96)"/>
+      <rect x="84" y="40" width="88" height="88" rx="22" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <circle cx="128" cy="82" r="22" fill="none" stroke="#212522" stroke-width="6"/>
+      <g class="il-spin"><path d="M128 60a22 22 0 0 1 22 22" fill="none" stroke="url(#ml-lime)" stroke-width="6" stroke-linecap="round"/></g>
+      <circle class="il-pulse" cx="112" cy="146" r="3.5" fill="#b8f03c"/><circle class="il-pulse d2" cx="124" cy="146" r="3.5" fill="#b8f03c"/><circle class="il-pulse d3" cx="136" cy="146" r="3.5" fill="#b8f03c"/>
+      <path d="M190 40v10M185 45h10" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">Loading</div><code>ml-loading</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="No activity">
+      <ellipse cx="120" cy="160" rx="72" ry="9" fill="url(#ml-floor)"/><circle cx="120" cy="88" r="70" fill="url(#ml-glow)"/>
+      <path d="M70 52h80v92l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="url(#ml-glass2)" stroke="url(#ml-edge)" transform="rotate(-8 110 98)"/>
+      <path d="M86 40h80v92l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7z" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <path d="M100 62h40M100 78h52M100 94h28" stroke="#ffffff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round"/>
+      <g class="il-float"><circle cx="168" cy="126" r="17" fill="url(#ml-lime)"/><path d="M168 119v14M161 126h14" stroke="#0b0d0c" stroke-width="2.6" stroke-linecap="round"/></g>
+      <path d="M52 54v8M48 58h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">No activity</div><code>ml-no-activity</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="No results">
+      <ellipse cx="116" cy="160" rx="70" ry="9" fill="url(#ml-floor)"/><circle cx="116" cy="88" r="70" fill="url(#ml-glow)"/>
+      <rect x="56" y="40" width="96" height="112" rx="20" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <path d="M74 64h46M74 80h60M74 96h36" stroke="#ffffff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round"/>
+      <g class="il-float"><circle cx="150" cy="98" r="26" fill="#0b0d0c" fill-opacity=".6" stroke="url(#ml-lime)" stroke-width="7"/><path d="M169 117l18 18" stroke="#e8ebe7" stroke-width="10" stroke-linecap="round"/><path d="M140 90a12 12 0 0 1 10-6" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      <path d="M192 48v8M188 52h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">No results</div><code>ml-no-results</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Error">
+      <ellipse cx="120" cy="160" rx="70" ry="9" fill="url(#ml-floor)"/><circle cx="120" cy="88" r="66" fill="#ff7070" fill-opacity=".07"/>
+      <rect x="64" y="52" width="100" height="90" rx="22" fill="url(#ml-glass2)" stroke="url(#ml-edge)" transform="rotate(10 114 97)"/>
+      <rect x="72" y="44" width="96" height="96" rx="24" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <g class="il-float"><path d="M120 64 147 112H93Z" fill="url(#ml-red)" stroke="url(#ml-red)" stroke-width="10" stroke-linejoin="round"/><path d="M120 80v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="104" r="3" fill="#fff"/></g>
+      <path d="M186 50l8 8M194 50l-8 8" stroke="#ff9c9c" stroke-width="2.4" stroke-linecap="round"/>
+    </svg><div class="nm">Error</div><code>ml-error</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Offline">
+      <ellipse cx="122" cy="160" rx="70" ry="9" fill="url(#ml-floor)"/><circle cx="122" cy="90" r="70" fill="url(#ml-glow)"/>
+      <g class="il-float"><path d="M84 128H160A26 26 0 0 0 164 76.3A36 36 0 0 0 96 74A27 27 0 0 0 84 128Z" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <path d="M104 116a22 22 0 0 1 36 0M112 104a12 12 0 0 1 20 0" fill="none" stroke="#b8f03c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M92 66 154 134" stroke="#060706" stroke-width="11" stroke-linecap="round"/><path d="M92 66 154 134" stroke="url(#ml-red)" stroke-width="6" stroke-linecap="round"/></g>
+      <path d="M58 56v8M54 60h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">Offline</div><code>ml-offline</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Success">
+      <ellipse cx="120" cy="160" rx="64" ry="9" fill="url(#ml-floor)"/><circle cx="120" cy="86" r="76" fill="url(#ml-glow)"/>
+      <circle cx="120" cy="86" r="52" fill="url(#ml-glass2)" stroke="url(#ml-edge)"/>
+      <g class="il-float"><circle cx="120" cy="86" r="36" fill="url(#ml-lime)"/><path d="m104 86 11 11 21-22" fill="none" stroke="#0b0d0c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <rect x="54" y="44" width="8" height="8" rx="2" fill="#b8f03c" transform="rotate(20 58 48)"/><rect x="178" y="40" width="8" height="8" rx="2" fill="#4ade6b" transform="rotate(-15 182 44)"/>
+      <rect x="186" y="116" width="7" height="7" rx="2" fill="#f3ba2f" transform="rotate(30 189 119)"/><rect x="48" y="118" width="7" height="7" rx="2" fill="#9b7bff" transform="rotate(-25 51 121)"/>
+      <path d="M200 74v8M196 78h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">Success</div><code>ml-success</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="No notifications">
+      <ellipse cx="118" cy="160" rx="62" ry="9" fill="url(#ml-floor)"/><circle cx="118" cy="88" r="68" fill="url(#ml-glow)"/>
+      <g class="il-float"><path d="M84 116V92a34 34 0 0 1 68 0v24l9 10H75z" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <path d="M108 134a10 10 0 0 0 20 0" fill="none" stroke="url(#ml-lime)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="118" cy="56" r="5" fill="url(#ml-lime)"/></g>
+      <text x="160" y="62" font-family="Poppins,sans-serif" font-size="18" font-weight="400" fill="#b8f03c" fill-opacity=".8">z</text><text x="174" y="46" font-family="Poppins,sans-serif" font-size="13" fill="#b8f03c" fill-opacity=".5">z</text>
+    </svg><div class="nm">No notifications</div><code>ml-no-alerts</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Locked">
+      <ellipse cx="120" cy="160" rx="62" ry="9" fill="url(#ml-floor)"/><circle cx="120" cy="90" r="68" fill="url(#ml-glow)"/>
+      <g class="il-float"><path d="M96 84V70a24 24 0 0 1 48 0v14" fill="none" stroke="url(#ml-lime)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="80" y="80" width="80" height="64" rx="18" fill="url(#ml-glass)" stroke="url(#ml-edge)" stroke-width="1.5"/>
+      <path d="M120 98v.01M112 104a8 8 0 0 1 16 0v6M108 114a12 12 0 0 0 4 9M132 110a14 14 0 0 1-3 12M120 106v14" stroke="#b8f03c" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+      <path d="M58 58v8M54 62h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">Locked</div><code>ml-locked</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="Empty portfolio">
+      <ellipse cx="120" cy="160" rx="70" ry="9" fill="url(#ml-floor)"/><circle cx="120" cy="90" r="70" fill="url(#ml-glow)"/>
+      <g><ellipse cx="104" cy="134" rx="34" ry="10" fill="#36600d"/><rect x="70" y="122" width="68" height="12" fill="#36600d"/><ellipse cx="104" cy="122" rx="34" ry="10" fill="url(#ml-lime)"/>
+      <ellipse cx="104" cy="114" rx="34" ry="10" fill="#36600d"/><rect x="70" y="102" width="68" height="12" fill="#36600d"/><ellipse cx="104" cy="102" rx="34" ry="10" fill="url(#ml-lime)"/></g>
+      <g class="il-float"><circle cx="156" cy="72" r="26" fill="url(#ml-orange)"/><text x="156" y="81" text-anchor="middle" font-family="Poppins,sans-serif" font-size="26" font-weight="500" fill="#fff">₿</text></g>
+      <rect x="70" y="52" width="40" height="30" rx="10" fill="url(#ml-glass)" stroke="url(#ml-edge)"/><path d="M80 67h20" stroke="#b8f03c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>
+      <path d="M194 112v8M190 116h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">Empty portfolio</div><code>ml-empty-portfolio</code></div>
+
+    <div class="il-card"><svg class="il" viewBox="0 0 240 180" aria-label="AI assistant">
+      <ellipse cx="120" cy="164" rx="56" ry="8" fill="url(#ml-floor)"/><circle cx="120" cy="88" r="76" fill="url(#ml-glow)"/>
+      <ellipse cx="120" cy="88" rx="84" ry="22" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.2" transform="rotate(-16 120 88)"/>
+      <circle cx="120" cy="88" r="40" fill="url(#ml-orb-silver)"/>
+      <circle cx="120" cy="88" r="40" fill="url(#ml-glow)"/>
+      <ellipse cx="120" cy="88" rx="80" ry="24" fill="none" stroke="#b8f03c" stroke-opacity=".55" stroke-width="1.2" transform="rotate(22 120 88)"/>
+      <g class="il-orbit"><circle cx="40" cy="88" r="4" fill="#b8f03c"/><circle cx="200" cy="88" r="3" fill="#fff" fill-opacity=".8"/></g>
+      <path d="M120 70c1.8 11 6.2 15.6 17 17.6-10.8 2-15.2 6.6-17 17.6-1.8-11-6.2-15.6-17-17.6 10.8-2 15.2-6.6 17-17.6z" fill="#fff"/>
+      <path d="M58 40v8M54 44h8M190 136v8M186 140h8" stroke="#b8f03c" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    </svg><div class="nm">AI assistant</div><code>ml-ai</code></div>
+  </div>
+</section>
+
+<!-- ================================ STATES ================================ -->
+<section id="states" class="sec">
+  <div class="sec-head"><span class="sec-eyebrow">Patterns</span><h2 class="sec-title">Empty, loading and error states</h2><p class="sec-desc">Illustration, short title, one line of help, one action. Use inside cards, sheets or full screens.</p></div>
+  <div class="grid grid-3">
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Recent activity</h4></div><div class="empty" data-il="ml-no-activity"><div class="empty-title">No transactions yet</div><p class="empty-text">Add money to your wallet to start using your card.</p><button class="btn btn-green btn-sm"><svg class="ic ic-sm"><use href="#i-plus"/></svg>Add money</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Portfolio</h4></div><div class="empty" data-il="ml-empty-portfolio"><div class="empty-title">Start your portfolio</div><p class="empty-text">Buy your first coin from as little as $1.</p><button class="btn btn-lime btn-sm">Explore coins</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Wallet</h4></div><div class="empty" data-il="ml-loading"><div class="empty-title">Syncing your wallet</div><p class="empty-text">Fetching balances and recent payments…</p></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Coin chart</h4></div><div class="empty" data-il="ml-error"><div class="empty-title">Couldn't load prices</div><p class="empty-text">Something went wrong on our side. Try again in a moment.</p><button class="btn btn-dark btn-sm"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Try again</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Search</h4></div><div class="empty" data-il="ml-no-results"><div class="empty-title">No matches for "dogge"</div><p class="empty-text">Check the spelling or try a coin ticker.</p><button class="btn btn-ghost btn-sm">Clear search</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Notifications</h4></div><div class="empty" data-il="ml-no-alerts"><div class="empty-title">All quiet</div><p class="empty-text">Payment and price alerts will appear here.</p></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Connection</h4></div><div class="empty" data-il="ml-offline"><div class="empty-title">You're offline</div><p class="empty-text">Balances may be out of date until you reconnect.</p><button class="btn btn-dark btn-sm">Retry</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Security</h4></div><div class="empty" data-il="ml-locked"><div class="empty-title">App locked</div><p class="empty-text">Too many wrong attempts. Use Face ID or wait 5 minutes.</p><button class="btn btn-lime btn-sm"><svg class="ic ic-sm"><use href="#i-fingerprint"/></svg>Use Face ID</button></div></div>
+    <div class="m-card"><div class="m-sec" style="margin-top:0"><h4>Payment</h4></div><div class="empty" data-il="ml-success"><div class="empty-title">Payment sent</div><p class="empty-text">$2,494.00 is on its way to Maya Santos.</p><button class="btn btn-green btn-sm">Done</button></div></div>
+  </div>
+  <div class="panel"><span class="demo-label">Copy-paste starter</span>
+<pre class="code-block"><span class="c">&lt;!-- screen shell --&gt;</span>
+&lt;div class="phone"&gt;
+  &lt;div class="screen"&gt;
+    &lt;div class="m-top"&gt;
+      &lt;button class="ib"&gt;&lt;svg class="ic"&gt;&lt;use href="#i-arrow-left"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;span class="m-title"&gt;Wallet details&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="empty"&gt;
+      <span class="c">&lt;!-- paste the ml-no-activity &lt;svg class="il"&gt; here --&gt;</span>
+      &lt;div class="empty-title"&gt;No transactions yet&lt;/div&gt;
+      &lt;p class="empty-text"&gt;Add money to start using your card.&lt;/p&gt;
+      &lt;button class="btn btn-green btn-sm"&gt;Add money&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  <span class="c">&lt;!-- bottom nav: .bnav &gt; .bnav-bar &gt; .bn + .fab --&gt;</span>
+&lt;/div&gt;</pre>
+  </div>
+</section>
+
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   KIT BEHAVIOUR (vanilla js, no dependencies)
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const manifest = JSON.parse($('#design-system-manifest').textContent);
+const icon = (id, cls = 'ic') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const fmt = (n, d = 2) => Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cap = s => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+/* ---------- toast ---------- */
+const tIcons = { pos: 'i-check', neg: 'i-x', lime: 'i-sparkle', neu: 'i-info' };
+function toast(msg, type = 'neu') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = `<span class="t-ico">${icon(tIcons[type] || 'i-info')}</span><span style="flex:1">${msg}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('is-leaving'); setTimeout(() => el.remove(), 250); }, 3200);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-toast-msg]'); if (b) toast(b.dataset.toastMsg, b.dataset.toastType || 'neu'); });
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied ' + text, 'lime'); } catch { toast(text); } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copy(b.dataset.copy); });
+
+/* ---------- phone chrome: status bar, island, home indicator ---------- */
+const statusHTML = `<div class="status"><span>9:41</span><svg width="66" height="12" viewBox="0 0 66 12" fill="#fff" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M27 3.6a10 10 0 0 1 13 0l-1.5 1.6a7.8 7.8 0 0 0-10 0zM29.8 6.5a6 6 0 0 1 7.4 0L33.5 10.5z"/><rect x="46.5" y="1" width="16" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="48.5" y="3" width="12" height="6" rx="1.5"/><rect x="63.5" y="4.5" width="1.5" height="3" rx=".7" fill-opacity=".5"/></svg></div>`;
+$$('.phone').forEach(p => {
+  p.insertAdjacentHTML('afterbegin', statusHTML);
+  if (!$('.island', p)) p.insertAdjacentHTML('beforeend', '<div class="island"></div><div class="home-ind"></div>');
+});
+/* docks pinned to the bottom of the phone live outside the scrolling screen */
+$$('.screen > .bottom-dock').forEach(d => d.closest('.phone').appendChild(d));
+
+/* ---------- bottom nav ---------- */
+const navItems = [['i-home', 'Home'], ['i-card', 'Wallet'], ['i-chart', 'Portfolio'], ['i-user', 'Profile']];
+$$('[data-bnav]').forEach(slot => {
+  const active = +slot.dataset.bnav;
+  slot.outerHTML = `<nav class="bnav"${slot.hasAttribute('data-bnav-static') ? ' style="bottom:20px"' : ''}><div class="bnav-bar">${navItems.map((n, i) => `<button class="bn${i === active ? ' is-active' : ''}" aria-label="${n[1]}"><span class="bi">${icon(n[0])}</span><span class="bl">${n[1]}</span></button>`).join('')}</div><button class="fab" aria-label="Ask AI" data-toast-msg="LUX AI is listening" data-toast-type="lime">${icon('i-sparkle')}</button></nav>`;
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.bn'); if (!b) return;
+  $$('.bn', b.parentElement).forEach(x => x.classList.toggle('is-active', x === b));
+});
+
+/* ---------- transactions ---------- */
+const TX = [
+  { n: 'Design tool subscription', ic: 'i-edit', c: 'violet', t: '13:33:44', d: '2026-10-15', a: 250.98, cur: 'USD', type: 'received', lb: 'Received' },
+  { n: 'Salary', ic: 'i-wallet', c: 'lime', t: '11:22:33', d: '2026-10-14', a: 250.98, cur: 'USD', type: 'received', lb: 'Received' },
+  { n: 'Crypto investment', ic: 'i-trend-up', c: 'amber', t: '08:05:40', d: '2026-10-13', a: 250.98, cur: 'USD', type: 'received', lb: 'Received' },
+  { n: 'Flexible cash funds', ic: 'i-cash-in', c: 'green soft-green', t: '12:07:24', d: '2026-10-15', a: 200, type: 'received', lb: 'Received' },
+  { n: 'Sent to John', ic: 'i-cash-out', c: 'red soft-red', t: '11:22:33', d: '2026-10-14', a: -150, type: 'sent', lb: 'Sent' },
+  { n: 'Exchange to EUR', ic: 'i-swap', c: 'amber', t: '09:05:40', d: '2026-10-13', a: 220, type: 'swap', lb: 'Exchange' },
+  { n: 'Streaming subscription', ic: 'i-play', c: 'cyan', t: '07:20:25', d: '2026-10-12', a: -15.99, cur: 'USD', type: 'sent', lb: 'Sent' },
+  { n: 'Grocery', ic: 'i-cart', c: 'green', t: '18:42:10', d: '2026-10-11', a: -102, type: 'sent', lb: 'Sent' },
+  { n: 'Swap BTC to ETH', ic: 'i-swap', c: 'orange', t: '15:10:02', d: '2026-10-10', a: 82.5, type: 'swap', lb: 'Exchange' },
+  { n: 'Cashback reward', ic: 'i-gift', c: 'lime', t: '10:00:00', d: '2026-10-09', a: 12.4, type: 'received', lb: 'Received' }
+];
+const txRow = o => `<div class="txn" data-type="${o.type}"><span class="tile ${o.c}">${icon(o.ic)}</span><div class="txn-main"><div class="txn-name">${o.n}</div><div class="txn-meta">${o.t}<i></i>${o.d}</div></div><div class="txn-end"><div class="amt ${o.a > 0 ? 'pos' : 'neg'} num">${o.a > 0 ? '+' : '-'}${fmt(o.a)}${o.cur ? ' ' + o.cur : ''}</div><div class="txn-meta">${o.lb}</div></div></div>`;
+const txSets = { home: TX.slice(0, 4), wallet: [TX[3], TX[4], TX[6]], history: TX, lists: [TX[0], TX[4], TX[5], TX[8]] };
+$$('[data-txns]').forEach(l => l.innerHTML = txSets[l.dataset.txns].map(txRow).join(''));
+
+$('#histTabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('button', $('#histTabs')).forEach(x => x.classList.toggle('is-active', x === b));
+  let n = 0;
+  $$('.txn', $('#histList')).forEach(r => { const show = b.dataset.f === 'all' || r.dataset.type === b.dataset.f; r.hidden = !show; n += show; });
+  $('#histEmpty').hidden = n > 0;
+});
+
+/* ---------- coins / portfolio ---------- */
+const COINS = [
+  { k: 'bnb', g: 'B', n: 'Bought BNB', t: '13:33:44', d: '2026-10-15', usd: 250.98, q: '+0.4120 BNB', name: 'BNB', p: '$608.40', ch: 1.2 },
+  { k: 'btc', g: '₿', n: 'Bought Bitcoin', t: '11:22:33', d: '2026-10-14', usd: 500.65, q: '+0.00658 BTC', name: 'Bitcoin', p: '$68,432.21', ch: 3.86 },
+  { k: 'eth', g: 'Ξ', n: 'Bought Ethereum', t: '08:05:40', d: '2026-10-13', usd: 960.98, q: '+0.3968 ETH', name: 'Ethereum', p: '$2,421.32', ch: -0.84 },
+  { k: 'sol', g: 'S', n: 'Bought Solana', t: '07:20:25', d: '2026-10-12', usd: 250.98, q: '+1.6320 SOL', name: 'Solana', p: '$153.80', ch: 5.12 },
+  { k: 'usd', g: '$', n: 'Bought USD coin', t: '07:20:25', d: '2026-10-12', usd: 250.98, q: '+250.98 USDC', name: 'USD coin', p: '$1.00', ch: 0 }
+];
+const coinRow = c => `<div class="txn"><span class="tile"><span class="coin ${c.k}">${c.g}</span></span><div class="txn-main"><div class="txn-name">${c.n}</div><div class="txn-meta">${c.t}<i></i>${c.d}</div></div><div class="txn-end"><div class="amt pos num">+${fmt(c.usd)} USD</div><div class="txn-meta num">${c.q}</div></div></div>`;
+$('#distList').innerHTML = COINS.map(coinRow).join('');
+$('#holdList').innerHTML = COINS.slice(1, 5).map(c => `<div class="txn"><span class="coin coin-lg ${c.k}">${c.g}</span><div class="txn-main"><div class="txn-name">${c.name}</div><div class="txn-meta num">${c.q.replace('+', '')}</div></div><div class="txn-end"><div class="amt num">${c.p}</div><div class="txn-meta"><span class="${c.ch > 0 ? 'amt pos' : c.ch < 0 ? 'amt neg' : ''}" style="font-size:10.5px">${c.ch > 0 ? '+' : ''}${c.ch.toFixed(2)}%</span></div></div></div>`).join('');
+
+/* ---------- card number toggle ---------- */
+let panShown = false;
+$('#panToggle').addEventListener('click', () => {
+  panShown = !panShown;
+  $('#panText').textContent = panShown ? '4829 1150 6634 7984' : '**** **** **** 7984';
+  $('#panToggle').innerHTML = icon(panShown ? 'i-eye' : 'i-eye-off', 'ic ic-sm');
+});
+
+/* ---------- striped month bars ---------- */
+function monthBars(host, data, onPick) {
+  host.innerHTML = data.map((m, i) => `<button class="sbar${i === data.length - 1 ? ' is-active' : ''}" data-i="${i}"><i style="height:${m[1]}%"></i>${m[0]}</button>`).join('');
+  host.addEventListener('click', e => { const b = e.target.closest('.sbar'); if (!b) return; $$('.sbar', host).forEach(x => x.classList.toggle('is-active', x === b)); onPick && onPick(data[+b.dataset.i]); });
+}
+const months = [['Jan', 46, 3.2, 1820], ['Feb', 54, 4.1, 2210], ['Mar', 60, 5.6, 2980], ['Apr', 66, 6.9, 3640], ['May', 70, 8.3, 4410], ['Jun', 100, 10.58, 5863]];
+monthBars($('#monthBars'), months, m => { $('#actPct').textContent = '+' + m[2].toFixed(2) + '%'; $('#actAbs').textContent = '+$' + m[3].toLocaleString('en-US'); });
+monthBars($('#monthBars2'), months);
+
+/* ---------- coin chart ---------- */
+function smooth(p) {
+  let d = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+function seeded(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+const tfLabels = [['1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM'], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'], ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'], ['2021', '2022', '2023', '2024', '2025', '2026'], ['2016', '2018', '2020', '2022', '2024', '2026']];
+const tfDelta = [['+2,543.21', '3.86%', 1], ['+4,102.80', '6.38%', 1], ['-1,880.42', '2.67%', 0], ['+9,640.11', '16.4%', 1], ['+26,300.50', '62.4%', 1], ['+67,900.00', '12,700%', 1]];
+function drawCoin(tf) {
+  const W = 300, H = 250, top = 34, bot = 230, r = seeded(tf * 97 + 13);
+  const n = 22, vals = [];
+  let v = 0.55;
+  for (let i = 0; i < n; i++) { v += (r() - 0.48) * 0.22; v = Math.min(.9, Math.max(.15, v)); vals.push(v); }
+  if (tf === 0) vals.splice(0, 22, .62, .7, .66, .72, .64, .58, .6, .66, .7, .62, .58, .64, .7, .76, .4, .45, .45, .45, .6, .7, .55, .42);
+  const pts = vals.map((y, i) => [Math.round(i * W / (n - 1)), Math.round(bot - y * (bot - top - 20))]);
+  let g = `<defs><linearGradient id="coinFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".55"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs>`;
+  tfLabels[tf].forEach((l, i) => { const x = 25 + i * 50; g += `<text x="${x}" y="14" text-anchor="middle" font-family="Poppins" font-size="10" fill="#6b736d">${l}</text><line x1="${x}" x2="${x}" y1="24" y2="${bot}" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 4"/>`; });
+  const line = smooth(pts);
+  g += `<path d="${line} L${W},${bot} L0,${bot}Z" fill="url(#coinFill)"/>`;
+  g += `<path d="${line}" fill="none" stroke="#f7931a" stroke-width="2" stroke-linejoin="round"/>`;
+  const mi = 13, m = pts[mi];
+  g += `<line x1="${m[0]}" x2="${m[0]}" y1="${m[1]}" y2="${bot}" stroke="#f7931a" stroke-opacity=".7" stroke-dasharray="3 3"/><circle cx="${m[0]}" cy="${m[1]}" r="5" fill="#060706" stroke="#f7931a" stroke-width="2"/>`;
+  const pill = (x, y, t) => `<g><rect x="${x - 19}" y="${y - 24}" width="38" height="18" rx="9" fill="#212522"/><text x="${x}" y="${y - 11.5}" text-anchor="middle" font-family="Poppins" font-size="10" fill="#f3f6f2">${t}</text></g>`;
+  g += pill(Math.max(20, pts[1][0]), pts[1][1], '$120') + pill(m[0], m[1], '$96') + pill(W - 22, pts[n - 1][1] + 30, '$148');
+  $('#coinChart').innerHTML = g;
+  const d = tfDelta[tf], el = $('#coinDelta');
+  el.className = 'delta ' + (d[2] ? 'up' : 'down');
+  el.innerHTML = `${icon(d[2] ? 'i-trend-up' : 'i-trend-down')}<span>${d[0]}</span> <span class="muted">(${d[1]})</span>`;
+}
+drawCoin(0);
+$('#tfBar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = $$('button', $('#tfBar')).indexOf(b); $$('button', $('#tfBar')).forEach(x => x.classList.toggle('is-active', x === b)); drawCoin(i); });
+
+/* ---------- swap ---------- */
+let swapPair = [
+  { k: 'btc', g: '₿', t: 'BTC', amt: '1.256486', rate: '82,500' },
+  { k: 'eth', g: 'Ξ', t: 'ETH', amt: '0.0358', rate: '2,421.32' }
+];
+function renderSwap() {
+  ['To spend', 'You get'].forEach((lbl, i) => {
+    const c = swapPair[i];
+    $(`[data-swap="${i}"]`).innerHTML = `<div class="faint" style="font-size:12px">${lbl}</div><div class="row" style="margin-top:10px"><button class="coin-select"><span class="coin ${c.k}" style="width:30px;height:30px">${c.g}</span>${c.t}${icon('i-chev-down', 'ic ic-sm')}</button><span class="swap-amt num ml-auto">${c.amt}</span></div><div class="rate num">1<small> ${c.t}</small><span class="arrow">→</span>$${c.rate}<small> USD</small></div>`;
+  });
+}
+renderSwap();
+let spun = 0;
+$('#swapBtn').addEventListener('click', () => { swapPair.reverse(); spun += 180; $('#swapBtn').style.transform = `rotate(${spun}deg)`; renderSwap(); });
+
+/* ---------- swipe to confirm ---------- */
+function makeSwipe(el, done) {
+  const knob = $('.knob', el), fill = $('.fill', el), lbl = $('.lbl', el), orig = lbl.textContent;
+  let startX = 0, x = 0, dragging = false;
+  const max = () => el.clientWidth - knob.offsetWidth - 12;
+  const set = v => { x = Math.max(0, Math.min(max(), v)); knob.style.transform = `translateX(${x}px)`; fill.style.width = (x + 60) + 'px'; lbl.style.opacity = 1 - x / max(); };
+  knob.addEventListener('pointerdown', e => { if (el.classList.contains('is-done')) return; dragging = true; startX = e.clientX - x; knob.classList.add('dragging'); knob.setPointerCapture(e.pointerId); });
+  knob.addEventListener('pointermove', e => dragging && set(e.clientX - startX));
+  knob.addEventListener('pointerup', () => {
+    if (!dragging) return; dragging = false; knob.classList.remove('dragging');
+    if (x > max() * .85) {
+      set(max()); el.classList.add('is-done'); lbl.textContent = 'Confirmed'; lbl.style.opacity = 1; knob.innerHTML = icon('i-check'); done();
+      setTimeout(() => { el.classList.remove('is-done'); lbl.textContent = orig; knob.innerHTML = icon('i-hand'); set(0); }, 2400);
+    } else set(0);
+  });
+}
+makeSwipe($('#swipe'), () => toast('Swap submitted · 1.256486 BTC', 'pos'));
+makeSwipe($('#swipe2'), () => toast('Payment sent · $2,520.00', 'pos'));
+$('#confirmPay').addEventListener('click', function () {
+  this.innerHTML = '<span class="spinner" style="width:16px;height:16px"></span>Sending';
+  setTimeout(() => { this.textContent = 'Confirm payment'; toast('Payment sent · $2,494.00 received', 'pos'); }, 1300);
+});
+
+/* ---------- AI chat ---------- */
+const aiReplies = {
+  'How much did I spend on food this month?': 'You spent $412.60 on food in October, 18% of your budget. That is $64 less than September.',
+  'Set up a savings goal for $5,000 in BTC.': 'Done. I created a $5,000 BTC goal. Saving $420 a month gets you there by October 2027.',
+  'Am I on track with my monthly budget?': 'Mostly. You have $3,180 left of $5,000 with 16 days to go. Food is close to its limit.'
+};
+function ask(q) {
+  const chat = $('#chat');
+  chat.insertAdjacentHTML('beforeend', `<div class="bubble me">${q.replace(/</g, '&lt;')}</div><div class="bubble ai" data-typing><span class="dots"><i></i><i></i><i></i></span></div>`);
+  $('#aiScreen').scrollTop = 1e5;
+  setTimeout(() => { const t = $('[data-typing]', chat); t.removeAttribute('data-typing'); t.textContent = aiReplies[q] || 'I looked at your last 30 days. Your largest category is bills at $1,240. Want a breakdown?'; $('#aiScreen').scrollTop = 1e5; }, 900);
+}
+$$('[data-ask]').forEach(b => b.addEventListener('click', () => ask(b.dataset.ask)));
+$('#composer').addEventListener('submit', e => { e.preventDefault(); const i = $('input', e.target); if (i.value.trim()) { ask(i.value.trim()); i.value = ''; } });
+
+/* ---------- keypads ---------- */
+function keypad(host, onKey) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'bio', '0', 'del'];
+  host.innerHTML = keys.map(k => k === 'bio' ? `<button class="key plain lime" data-k="bio" aria-label="Face ID">${icon('i-fingerprint', 'ic ic-lg')}</button>` : k === 'del' ? `<button class="key plain" data-k="del" aria-label="Delete">${icon('i-delete', 'ic ic-lg')}</button>` : `<button class="key num" data-k="${k}">${k}</button>`).join('');
+  host.addEventListener('click', e => { const b = e.target.closest('.key'); if (b) onKey(b.dataset.k); });
+}
+let pin = '';
+const dots = $$('#pinDots i');
+keypad($('#pinPad'), k => {
+  if (k === 'del') pin = pin.slice(0, -1);
+  else if (k === 'bio') { toast('Face ID verified', 'pos'); pin = ''; }
+  else if (pin.length < 6) pin += k;
+  dots.forEach((d, i) => d.classList.toggle('on', i < pin.length));
+  if (pin.length === 6) setTimeout(() => {
+    if (pin === '123456') toast('Unlocked. Welcome back, Alex', 'pos');
+    else { $('#pinDots').classList.add('shake'); toast('Wrong passcode. 4 attempts left', 'neg'); setTimeout(() => $('#pinDots').classList.remove('shake'), 400); }
+    pin = ''; dots.forEach(d => d.classList.remove('on'));
+  }, 200);
+});
+let amt = '250';
+const amtOut = () => $('#amtVal').textContent = (+amt || 0).toLocaleString('en-US');
+keypad($('#amtPad'), k => { if (k === 'del') amt = amt.slice(0, -1); else if (k === 'bio') return; else if (amt.length < 7) amt = (amt === '0' ? '' : amt) + k; amtOut(); });
+$$('[data-amt]').forEach(b => b.onclick = () => { amt = b.dataset.amt; amtOut(); });
+
+/* ---------- otp ---------- */
+const otp = $$('#otp input');
+otp.forEach((inp, i) => {
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, ''); if (inp.value && otp[i + 1]) otp[i + 1].focus(); if (otp.every(x => x.value)) toast('Code verified', 'pos'); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && otp[i - 1]) otp[i - 1].focus(); });
+});
+
+/* ---------- generic segmented / chips / range ---------- */
+$$('[data-seg]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) $$('button', g).forEach(x => x.classList.toggle('is-active', x === b)); }));
+$$('[data-chips]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) $$('.chip', g).forEach(x => x.classList.toggle('is-selected', x === b)); }));
+const range = $('#range');
+const syncRange = () => { range.style.setProperty('--p', (range.value / range.max * 100) + '%'); $('#rangeVal').textContent = '$' + (+range.value).toLocaleString('en-US'); };
+range.addEventListener('input', syncRange); syncRange();
+$('#loadBtn').addEventListener('click', function () { const t = this.textContent; this.innerHTML = '<span class="spinner" style="width:14px;height:14px"></span>Paying'; this.disabled = true; setTimeout(() => { this.textContent = t; this.disabled = false; toast('Paid $49.99 to Streaming subscription', 'pos'); }, 1300); });
+
+/* ---------- overlays inside phone ---------- */
+const ov = { sheet: $('#ovSheet'), dialog: $('#ovDialog'), scrim: $('#ovScrim'), toast: $('#ovToast') };
+const closeOv = () => [ov.sheet, ov.dialog, ov.scrim].forEach(x => x.classList.remove('is-open'));
+$$('[data-ov]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.ov;
+  if (k === 'toast') { ov.toast.classList.add('is-open'); setTimeout(() => ov.toast.classList.remove('is-open'), 2600); return; }
+  ov.scrim.classList.add('is-open'); ov[k].classList.add('is-open');
+}));
+ov.scrim.addEventListener('click', closeOv);
+$$('[data-ov-close]').forEach(b => b.addEventListener('click', closeOv));
+$('#freezeBtn').addEventListener('click', () => { closeOv(); toast('Card ending 7984 is frozen', 'neg'); });
+$$('#ovSheet .setting').forEach(b => b.addEventListener('click', () => { closeOv(); toast(`${$('.t', b).textContent} selected`, 'lime'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+/* loading rows in the overlay phone */
+$('#ovPhone .list').innerHTML = [0, 1, 2].map(() => `<div class="txn" style="cursor:default"><div class="sk" style="width:38px;height:38px;border-radius:12px"></div><div style="flex:1" class="stack gap-6"><div class="sk" style="height:10px;width:60%"></div><div class="sk" style="height:8px;width:40%"></div></div><div class="sk" style="width:54px;height:12px"></div></div>`).join('');
+
+/* ---------- skeleton demo ---------- */
+function showSkeleton() {
+  const host = $('#skHost');
+  host.innerHTML = `<div class="list">${[0, 1, 2].map(() => `<div class="txn" style="cursor:default"><div class="sk" style="width:38px;height:38px;border-radius:12px"></div><div style="flex:1" class="stack gap-6"><div class="sk" style="height:10px;width:60%"></div><div class="sk" style="height:8px;width:40%"></div></div><div class="sk" style="width:54px;height:12px"></div></div>`).join('')}</div>`;
+  setTimeout(() => host.innerHTML = `<div class="list" style="animation:fade .3s">${TX.slice(3, 6).map(txRow).join('')}</div>`, 1800);
+}
+showSkeleton(); $('#reloadSk').onclick = showSkeleton;
+
+/* ---------- donut + sparklines ---------- */
+(function () {
+  const data = [['Bitcoin', 52, '#f7931a'], ['Ethereum', 24, '#8a92ff'], ['Solana', 14, '#14f195'], ['Cash', 10, '#b8f03c']];
+  const r = 52, C = 2 * Math.PI * r; let off = 0, s = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="#212522" stroke-width="14"/>`;
+  data.forEach(d => { const len = d[1] / 100 * C; s += `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${d[2]}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(0, len - 14)} ${C}" stroke-dashoffset="${-off - 7}"/>`; off += len; });
+  $('#donut').innerHTML = s;
+  $('#donutLegend').innerHTML = data.map(d => `<div class="row gap-8"><i style="background:${d[2]}"></i>${d[0]}<span class="ml-auto num faint">${d[1]}%</span></div>`).join('');
+  $('#sparkList').innerHTML = COINS.slice(1, 4).map((c, ci) => {
+    const rr = seeded(ci * 31 + 7); let v = 12, p = [];
+    for (let i = 0; i < 12; i++) { v += (rr() - (c.ch > 0 ? .4 : .6)) * 6; p.push([i * 7, Math.max(2, Math.min(22, v))]); }
+    const col = c.ch >= 0 ? '#4ade6b' : '#ff7070';
+    return `<div class="row gap-10"><span class="coin ${c.k}">${c.g}</span><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500">${c.name}</div><div class="faint num" style="font-size:11px">${c.p}</div></div><svg viewBox="0 0 77 24" width="70" height="24"><path d="${p.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + (24 - q[1]).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="amt num ${c.ch >= 0 ? 'pos' : 'neg'}" style="font-size:12px;width:52px;text-align:right">${c.ch > 0 ? '+' : ''}${c.ch.toFixed(2)}%</span></div>`;
+  }).join('');
+})();
+
+/* ---------- illustrations reuse ---------- */
+function ilMarkup(name) { const c = $$('#ilGrid code').find(x => x.textContent === name); return c ? c.closest('.il-card').querySelector('svg.il').outerHTML : ''; }
+$$('[data-il]').forEach(el => el.insertAdjacentHTML('afterbegin', ilMarkup(el.dataset.il)));
+$$('[data-il-copy]').forEach(el => { const src = $$('#ilGrid code').find(x => x.textContent === el.dataset.ilCopy); if (src) el.innerHTML = src.closest('.il-card').querySelector('svg.il').innerHTML; });
+
+/* ---------- palette from manifest ---------- */
+(function () {
+  const c = manifest.colors;
+  const lum = h => { if (!h.startsWith('#')) return 0; const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+  const strip = (g, title, note) => `<div class="scale-name" style="margin-top:22px">${title}<small>${note}</small></div><div class="scale">${Object.entries(c[g]).map(([k, v]) => `<button style="background:${v};color:${lum(v) > .55 ? '#0b0d0c' : '#f3f6f2'}" data-copy="${v}"><span>${k}</span><code>${v}</code></button>`).join('')}</div>`;
+  let h = strip('lime', 'Lime', 'hero cards, focus, highlights (lime-400)') + strip('surfaces', 'Surfaces and text', 'dark layers from canvas to text');
+  h += `<div class="scale-name" style="margin-top:22px">Semantic<small>money direction and status</small></div><div class="grid grid-5">` + Object.entries(c.semantic).map(([k, v]) => `<button class="swatch" data-copy="${v.hex}"><div class="chip-color" style="background:${v.hex}"><span class="soft" style="background:var(--s1)"><span style="display:block;height:100%;background:${v.soft}"></span></span></div><div><div class="nm">${cap(k)}</div><code>${v.hex}</code><div class="use">${v.use}</div></div></button>`).join('') + '</div>';
+  h += `<div class="scale-name" style="margin-top:22px">Assets and categories<small>coins and category tiles</small></div><div class="grid grid-5">` + Object.entries(c.assets).map(([k, v]) => `<button class="swatch" data-copy="${v.hex}"><div class="chip-color" style="background:${v.hex}"></div><div><div class="nm">${cap(k)}</div><code>${v.hex}</code><div class="use">${v.use}</div></div></button>`).join('') + '</div>';
+  $('#palette').innerHTML = h.replace('style="margin-top:22px"', '');
+  $('#gradients').innerHTML = Object.entries(c.gradients).map(([k, v]) => `<button class="swatch" data-copy="${v}"><div class="chip-color" style="background:${v};height:90px"></div><div><div class="nm">${cap(k)}</div><code>--grad-${k.replace(' ', '-')}</code></div></button>`).join('');
+})();
+
+/* ---------- type, spacing, icons ---------- */
+$('#typeScale').innerHTML = manifest.typography.scale.map(t => `<div class="type-row"><div class="meta"><b>${cap(t.name)}</b>${t.use}</div><div class="num" style="font-size:${t.size}px;font-weight:${t.weight};line-height:${t.lineHeight};letter-spacing:${t.size > 22 ? '-.02em' : '0'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.size > 26 ? '$175,850.11' : t.size > 20 ? '1.256486 BTC' : t.size > 14 ? 'Recent activity' : 'Evaluate your spending patterns'}</div><div class="meta">${t.size}px · ${t.weight} · ${t.lineHeight}</div></div>`).join('');
+$('#spaceScale').innerHTML = manifest.spacing.map(s => `<div class="space-row"><span>${s}px</span><i style="width:${s * 3}px"></i></div>`).join('');
+$('#iconGrid').innerHTML = $$('#sprite symbol').map(s => `<button class="icon-cell" data-copy='<svg class="ic"><use href="#${s.id}"/></svg>'>${icon(s.id)}<span>${s.id.slice(2)}</span></button>`).join('');
+
+/* ---------- kit nav highlight ---------- */
+const links = $$('#kitNav a');
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
+  const a = links.find(l => l.classList.contains('is-active')); a && a.scrollIntoView({ block: 'nearest', inline: 'center' });
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('main .sec').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

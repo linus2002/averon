@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Averon</title>
+<meta name="theme-color" content="#060706">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/brand/icon-192.png" sizes="192x192">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- LUX mobile banking UI kit, extracted verbatim (scripts/extract-kit.mjs) -->
+<link rel="stylesheet" href="/kit/lux.css">
+<!-- App shell layout only (full-screen on phones, safe areas). No visual tokens are changed. -->
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="spriteHost"></div>
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="status" id="statusBar"></div>
+    <div class="screen" id="screen" tabindex="-1"></div>
+    <div id="dockHost"></div>
+    <div id="navHost"></div>
+    <div class="m-toast" id="banner" role="status"></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1" aria-hidden="true" inert><div class="handle"></div><div id="sheetBody"></div></div>
+    <div class="m-dialog" id="dialog" role="alertdialog" aria-modal="true" tabindex="-1" aria-hidden="true" inert></div>
+    <div class="island"></div><div class="home-ind"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

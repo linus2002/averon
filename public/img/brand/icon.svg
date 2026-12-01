@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Averon app icon (vector stand-in for the supplied logo artwork). Full-bleed square so
+       Android / iOS can apply their own mask; the mark stays inside the 80% safe zone. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c5414"/><stop offset=".55" stop-color="#173a0c"/><stop offset="1" stop-color="#0b2006"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="1" x2=".6" y2="0">
+      <stop offset="0" stop-color="#f1ffb0"/><stop offset="1" stop-color="#c6f23e"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".3" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#3f8f12"/><stop offset=".5" stop-color="#7fcf1c"/><stop offset="1" stop-color="#b5ec2c"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4ffb8"/><stop offset=".6" stop-color="#d4f84a"/><stop offset="1" stop-color="#a6e22a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- right leg -->
+  <path d="M262 132 Q276 112 292 132 L392 330 Q398 344 384 344 L338 344 Q318 344 306 322 L232 186 Z" fill="url(#right)"/>
+  <!-- left leg -->
+  <path d="M236 120 L288 120 Q300 120 292 134 L170 352 Q164 362 150 362 L120 362 Q110 362 116 350 L214 140 Q222 120 236 120 Z" fill="url(#left)"/>
+  <!-- ribbon swoosh -->
+  <path d="M120 362 Q138 376 170 372 Q206 366 250 334 Q306 292 336 270 Q356 256 372 262 L360 246 Q332 232 296 242 Q248 256 184 296 Q150 316 140 328 Z" fill="url(#swoosh)"/>
+</svg>

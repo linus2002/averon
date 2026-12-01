@@ -1,0 +1,4 @@
+# Keep LF line endings in the repository on every OS (the app and tests expect them).
+* text=auto eol=lf
+*.png binary
+*.sqlite* binary

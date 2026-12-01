@@ -1,0 +1,74 @@
+{
+  "name": "LUX mobile banking UI kit",
+  "brand": { "name": "LUX", "note": "Brand name is always written LUX in capitals. It is the only allowed all-caps text." },
+  "version": "1.0.0",
+  "role": "binding-template",
+  "platform": "mobile (ios, android, mobile web)",
+  "companion": "ui-kit.html (web dashboard kit)",
+  "instructionsForAI": [
+    "This file is the single source of truth for all mobile UI in this system. Follow it for every screen you build or edit.",
+    "Use only the tokens in :root and the classes in this file. Do not hard-code new colors, fonts, radii or shadows.",
+    "Dark theme only: canvas #060706 with charcoal surfaces s1 to s4. Lime gradient for the one hero card per screen, green for confirm actions.",
+    "Font is Poppins only, weights 300/400/500/600. Never font-weight 700+ or bold. Max emphasis is 600.",
+    "Never use uppercase: no text-transform uppercase and no ALL CAPS copy. Sentence case everywhere.",
+    "Every data screen needs loading, empty and error states using the illustrations in this file.",
+    "Money: positive amounts green-400 with +, negative red-400 with -, always with a currency."
+  ],
+  "typography": {
+    "family": "Poppins, system-ui, sans-serif",
+    "weights": { "light": 300, "regular": 400, "medium": 500, "semibold": 600 },
+    "forbidden": ["font-weight >= 700", "bold text", "text-transform: uppercase", "ALL CAPS copy"],
+    "scale": [
+      { "name": "balance xl", "size": 34, "weight": 500, "lineHeight": 1.1, "use": "hero balance" },
+      { "name": "balance", "size": 28, "weight": 500, "lineHeight": 1.1, "use": "card balance, price" },
+      { "name": "amount light", "size": 24, "weight": 300, "lineHeight": 1.2, "use": "swap amounts, keypad" },
+      { "name": "title", "size": 17, "weight": 500, "lineHeight": 1.3, "use": "screen title, greeting" },
+      { "name": "section", "size": 15, "weight": 500, "lineHeight": 1.35, "use": "section heads" },
+      { "name": "body", "size": 14, "weight": 400, "lineHeight": 1.5, "use": "body copy, buttons" },
+      { "name": "row", "size": 13, "weight": 500, "lineHeight": 1.4, "use": "list row title, amounts" },
+      { "name": "caption", "size": 12, "weight": 400, "lineHeight": 1.4, "use": "labels, helper" },
+      { "name": "meta", "size": 11, "weight": 400, "lineHeight": 1.35, "use": "time, date, status" }
+    ]
+  },
+  "colors": {
+    "lime": { "lime-100": "#f1ffd0", "lime-200": "#e2ff9e", "lime-300": "#d0fb6c", "lime-400": "#b8f03c", "lime-500": "#9ae52b", "lime-600": "#79c41c", "lime-700": "#559414", "lime-800": "#36600d", "lime-900": "#1c3307" },
+    "surfaces": { "bg": "#060706", "bg-2": "#0b0d0c", "s1": "#111312", "s2": "#181b19", "s3": "#212522", "s4": "#2b302c", "text-3": "#6b736d", "text-2": "#a2aaa4", "text": "#f3f6f2" },
+    "semantic": {
+      "positive": { "hex": "#4ade6b", "soft": "rgba(74,222,107,.12)", "use": "received, gains, success" },
+      "confirm": { "hex": "#1fb83a", "soft": "rgba(31,184,58,.14)", "use": "buy, confirm, swipe, active nav" },
+      "negative": { "hex": "#ff7070", "soft": "rgba(255,112,112,.12)", "use": "sent, losses, errors" },
+      "warning": { "hex": "#f3ba2f", "soft": "rgba(243,186,47,.12)", "use": "pending, limits" },
+      "info": { "hex": "#5b8cff", "soft": "rgba(91,140,255,.12)", "use": "links, neutral notices" }
+    },
+    "assets": {
+      "bitcoin": { "hex": "#f7931a", "use": "btc charts and coin" },
+      "ethereum": { "hex": "#8a92ff", "use": "eth coin" },
+      "solana": { "hex": "#14f195", "use": "sol coin" },
+      "violet": { "hex": "#9b7bff", "use": "subscriptions, categories" },
+      "cyan": { "hex": "#2fd6c8", "use": "categories, secondary series" }
+    },
+    "gradients": {
+      "lime": "linear-gradient(105deg,#dcff7a 0%,#b5ef3f 45%,#6fcb24 100%)",
+      "green": "linear-gradient(135deg,#7be36a 0%,#1fb83a 55%,#0f7f27 100%)",
+      "card": "linear-gradient(160deg,#1d201e 0%,#121413 100%)",
+      "orange area": "linear-gradient(180deg,rgba(247,147,26,.55) 0%,rgba(247,147,26,0) 100%)"
+    }
+  },
+  "radius": { "xs": 8, "sm": 12, "row": 16, "card": 22, "sheet": 28, "phone": 52, "pill": 999 },
+  "spacing": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+  "safeArea": { "top": 54, "bottom": 110, "side": 16 },
+  "components": {
+    "layout": ["phone", "screen", "m-top", "m-title", "m-sec", "bnav", "fab"],
+    "buttons": ["btn btn-lime", "btn btn-green", "btn btn-dark", "btn btn-white", "btn btn-ghost", "btn btn-danger", "btn-sm", "btn-block", "ib", "ib-sm", "ib-white", "ib-lime", "ib-plain", "swipe"],
+    "inputs": ["field", "input", "input-wrap", "amount-input", "otp", "pin-dots", "keypad", "composer", "switch", "check", "radio", "segmented", "range"],
+    "display": ["m-card", "m-group", "bank-card", "insight", "mini", "action", "txn", "tile", "coin", "tag", "delta", "avatar", "swap-card", "sum-row"],
+    "charts": ["sbars (striped month bars)", "coin chart (orange area)", "sparkline", "donut", "progress"],
+    "feedback": ["m-toast", "toast", "sheet", "m-dialog", "alert", "sk (skeleton)", "spinner", "empty"],
+    "illustrations": ["ml-loading", "ml-no-activity", "ml-no-results", "ml-error", "ml-offline", "ml-success", "ml-no-alerts", "ml-locked", "ml-empty-portfolio", "ml-ai"]
+  },
+  "copy": {
+    "case": "sentence case",
+    "tone": "friendly, short, money-precise",
+    "examples": ["Swap to continue", "Confirm payment", "Evaluate your spending patterns", "No transactions yet"]
+  }
+}

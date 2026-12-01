@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="A Averon card going into a payment terminal, payment approved">
+  <!-- Averon onboarding art 1 · colors from the LUX kit tokens -->
+  <defs>
+    <linearGradient id="o1-lime" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#dcff7a"/><stop offset=".45" stop-color="#b5ef3f"/><stop offset="1" stop-color="#6fcb24"/></linearGradient>
+    <linearGradient id="o1-term" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2b302c"/><stop offset="1" stop-color="#121413"/></linearGradient>
+    <linearGradient id="o1-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".04"/></linearGradient>
+    <radialGradient id="o1-glow"><stop offset="0" stop-color="#9ae52b" stop-opacity=".34"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o1-floor"><stop offset="0" stop-color="#9ae52b" stop-opacity=".35"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1.5">
+    <circle cx="40" cy="30" r="40"/><circle cx="40" cy="30" r="72"/><circle cx="40" cy="30" r="104"/><circle cx="40" cy="30" r="136"/>
+  </g>
+  <circle cx="190" cy="150" r="130" fill="url(#o1-glow)"/>
+  <ellipse cx="200" cy="262" rx="96" ry="10" fill="url(#o1-floor)"/>
+
+  <!-- terminal -->
+  <g transform="translate(14 0) rotate(8 205 165)">
+    <rect x="150" y="64" width="112" height="186" rx="24" fill="url(#o1-term)" stroke="url(#o1-edge)" stroke-width="1.5"/>
+    <rect x="172" y="56" width="68" height="12" rx="6" fill="#060706"/>
+    <rect x="164" y="82" width="84" height="48" rx="11" fill="#0b0d0c" stroke="#ffffff" stroke-opacity=".06"/>
+    <text x="206" y="104" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="13" font-weight="500" fill="#f3f6f2">₱1,250.00</text>
+    <text x="206" y="119" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="7" fill="#b8f03c">Approved</text>
+    <g fill="#2b302c">
+      <rect x="166" y="142" width="22" height="15" rx="6"/><rect x="195" y="142" width="22" height="15" rx="6"/><rect x="224" y="142" width="22" height="15" rx="6"/>
+      <rect x="166" y="163" width="22" height="15" rx="6"/><rect x="195" y="163" width="22" height="15" rx="6"/><rect x="224" y="163" width="22" height="15" rx="6"/>
+      <rect x="166" y="184" width="22" height="15" rx="6"/><rect x="195" y="184" width="22" height="15" rx="6"/><rect x="224" y="184" width="22" height="15" rx="6"/>
+    </g>
+    <rect x="166" y="208" width="22" height="15" rx="6" fill="#ff7070"/><rect x="195" y="208" width="22" height="15" rx="6" fill="#f3ba2f"/><rect x="224" y="208" width="22" height="15" rx="6" fill="#1fb83a"/>
+  </g>
+  <g fill="none" stroke="#b8f03c" stroke-width="2.4" stroke-linecap="round" opacity=".9" transform="translate(10 0)">
+    <path d="M278 118a14 14 0 0 1 0 22"/><path d="M286 110a26 26 0 0 1 0 38"/><path d="M294 102a38 38 0 0 1 0 54"/>
+  </g>
+
+  <!-- lime card going in -->
+  <g transform="translate(-18 -16) rotate(-16 126 88)">
+    <rect x="44" y="34" width="166" height="104" rx="14" fill="url(#o1-lime)"/>
+    <g fill="none" stroke="#0b0d0c" stroke-opacity=".08" stroke-width="1.2"><circle cx="196" cy="128" r="28"/><circle cx="196" cy="128" r="46"/><circle cx="196" cy="128" r="64"/></g>
+    <path d="M176 34v104" stroke="#0b0d0c" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="60" y="58" font-family="Poppins, system-ui, sans-serif" font-size="14" font-weight="600" font-style="italic" fill="#0b0d0c">Averon</text>
+    <text x="60" y="104" font-family="Poppins, system-ui, sans-serif" font-size="9.5" letter-spacing="1.4" fill="#0b0d0c" fill-opacity=".75">4000 1100 •••• 7984</text>
+    <text x="60" y="124" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#0b0d0c" fill-opacity=".7">Linus Aurin</text>
+    <rect x="182" y="96" width="20" height="16" rx="4" fill="#0b0d0c" fill-opacity=".1" stroke="#0b0d0c" stroke-opacity=".16"/>
+    <g fill="none" stroke="#0b0d0c" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M187 52a5 5 0 0 1 0 7"/><path d="M191 48a10 10 0 0 1 0 15"/><path d="M195 44a15 15 0 0 1 0 23"/></g>
+  </g>
+
+  <!-- approved pill -->
+  <g>
+    <rect x="6" y="194" width="142" height="40" rx="20" fill="#181b19" stroke="#ffffff" stroke-opacity=".1"/>
+    <circle cx="27" cy="214" r="11" fill="#1fb83a"/>
+    <path d="m22 214.5 3.4 3.4 6.4-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="45" y="211" font-family="Poppins, system-ui, sans-serif" font-size="9.5" font-weight="500" fill="#f3f6f2">Payment approved</text>
+    <text x="45" y="224" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#6b736d">₱1,250.00 · now</text>
+  </g>
+  <path d="M290 40v10M285 45h10M30 150v8M26 154h8" stroke="#b8f03c" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="270" cy="240" r="3.5" fill="#d0fb6c" fill-opacity=".7"/>
+</svg>

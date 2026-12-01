@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="Savings goal card at 62 percent with coins and rising bars, earning 3.25 percent a year">
+  <!-- Averon onboarding art 4 · colors from the LUX kit tokens -->
+  <defs>
+    <linearGradient id="o4-lime" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#dcff7a"/><stop offset=".45" stop-color="#b5ef3f"/><stop offset="1" stop-color="#6fcb24"/></linearGradient>
+    <linearGradient id="o4-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46e264"/><stop offset="1" stop-color="#139a2c"/></linearGradient>
+    <linearGradient id="o4-card" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#1d201e"/><stop offset="1" stop-color="#121413"/></linearGradient>
+    <linearGradient id="o4-coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ff8f"/><stop offset="1" stop-color="#7fd226"/></linearGradient>
+    <linearGradient id="o4-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".3"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></linearGradient>
+    <pattern id="o4-stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#ffffff" fill-opacity=".09"/></pattern>
+    <pattern id="o4-stripes-d" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#0b0d0c" fill-opacity=".14"/></pattern>
+    <radialGradient id="o4-glow"><stop offset="0" stop-color="#9ae52b" stop-opacity=".32"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o4-floor"><stop offset="0" stop-color="#9ae52b" stop-opacity=".35"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1.5">
+    <circle cx="300" cy="250" r="40"/><circle cx="300" cy="250" r="72"/><circle cx="300" cy="250" r="104"/>
+  </g>
+  <circle cx="170" cy="130" r="130" fill="url(#o4-glow)"/>
+  <ellipse cx="160" cy="264" rx="110" ry="9" fill="url(#o4-floor)"/>
+
+  <!-- striped month bars (kit .sbars) -->
+  <g transform="translate(196 140)">
+    <rect x="0" y="62" width="16" height="58" rx="8" fill="#212522"/><rect x="0" y="62" width="16" height="58" rx="8" fill="url(#o4-stripes)"/>
+    <rect x="22" y="44" width="16" height="76" rx="8" fill="#212522"/><rect x="22" y="44" width="16" height="76" rx="8" fill="url(#o4-stripes)"/>
+    <rect x="44" y="26" width="16" height="94" rx="8" fill="#212522"/><rect x="44" y="26" width="16" height="94" rx="8" fill="url(#o4-stripes)"/>
+    <rect x="66" y="0" width="16" height="120" rx="8" fill="url(#o4-green)"/>
+  </g>
+  <path d="M190 176c22-10 38-26 62-34s34-24 52-36" fill="none" stroke="#b8f03c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M296 100l9 5-5 9" fill="none" stroke="#b8f03c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- coin stack -->
+  <g>
+    <ellipse cx="62" cy="244" rx="30" ry="9" fill="#559414"/><rect x="32" y="232" width="60" height="12" fill="#79c41c"/><ellipse cx="62" cy="232" rx="30" ry="9" fill="url(#o4-coin)"/>
+    <rect x="32" y="220" width="60" height="12" fill="#79c41c"/><ellipse cx="62" cy="220" rx="30" ry="9" fill="url(#o4-coin)"/>
+    <rect x="32" y="208" width="60" height="12" fill="#79c41c"/><ellipse cx="62" cy="208" rx="30" ry="9" fill="url(#o4-coin)"/>
+    <text x="62" y="212" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0b0d0c" fill-opacity=".7">₱</text>
+    <g transform="rotate(-18 40 176)"><ellipse cx="40" cy="176" rx="16" ry="16" fill="url(#o4-coin)"/><circle cx="40" cy="176" r="11.5" fill="none" stroke="#0b0d0c" stroke-opacity=".15"/><text x="40" y="181" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0b0d0c" fill-opacity=".7">₱</text></g>
+  </g>
+
+  <!-- goal card (kit m-card + progress striped) -->
+  <g transform="rotate(-4 160 90)">
+    <rect x="70" y="26" width="196" height="122" rx="20" fill="url(#o4-card)" stroke="url(#o4-edge)" stroke-width="1.2"/>
+    <rect x="86" y="42" width="28" height="28" rx="9" fill="#212522"/>
+    <circle cx="100" cy="56" r="8" fill="none" stroke="#b8f03c" stroke-width="1.6"/><circle cx="100" cy="56" r="4" fill="none" stroke="#b8f03c" stroke-width="1.6"/><circle cx="100" cy="56" r="1.2" fill="#b8f03c"/>
+    <text x="122" y="54" font-family="Poppins, system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#f3f6f2">New laptop</text>
+    <text x="122" y="66" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#6b736d">Savings goal · Dec 20</text>
+    <rect x="216" y="45" width="36" height="17" rx="8.5" fill="#b8f03c" fill-opacity=".14"/>
+    <circle cx="225" cy="53.5" r="2.4" fill="#b8f03c"/><text x="231" y="57" font-family="Poppins, system-ui, sans-serif" font-size="8" font-weight="500" fill="#b8f03c">62%</text>
+    <text x="86" y="100" font-family="Poppins, system-ui, sans-serif" font-size="17" font-weight="500" fill="#f3f6f2">₱37,200 <tspan font-size="9" font-weight="400" fill="#6b736d">of ₱60,000</tspan></text>
+    <rect x="86" y="114" width="164" height="8" rx="4" fill="#212522"/>
+    <rect x="86" y="114" width="102" height="8" rx="4" fill="url(#o4-lime)"/><rect x="86" y="114" width="102" height="8" rx="4" fill="url(#o4-stripes-d)"/>
+    <text x="86" y="138" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#a2aaa4">Auto-save ₱1,500 every payday</text>
+  </g>
+
+  <!-- rate pill -->
+  <g>
+    <rect x="186" y="10" width="116" height="30" rx="15" fill="url(#o4-lime)"/>
+    <path d="m198 30 5-5 3.5 3.5 7-7M209 21.5h4.5V26" fill="none" stroke="#0b0d0c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="222" y="29" font-family="Poppins, system-ui, sans-serif" font-size="10" font-weight="600" fill="#0b0d0c">3.25% a year</text>
+  </g>
+  <path d="M30 40v10M25 45h10M150 196v8M146 200h8" stroke="#b8f03c" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+</svg>

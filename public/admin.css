@@ -1,0 +1,50 @@
+/* Back office layout. Like app.css, this adds NO new colors, fonts or radii: every visual value
+   comes from LUX kit tokens (kit/lux.css). It only lays out tables, stat tiles and the modal. */
+.adm-main{padding-top:24px}
+.adm-main:focus{outline:none}
+.adm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.adm-head .sec-title{font-size:24px}
+.adm-stat{display:flex;flex-direction:column;gap:4px;cursor:default}
+.adm-stat[data-go]{cursor:pointer}
+.adm-stat .lb{font-size:12px;color:var(--text-2)}
+.adm-stat .v{font-size:26px;font-weight:400;letter-spacing:-.02em}
+.adm-stat .s{font-size:11px;color:var(--text-3)}
+.adm-table-wrap{overflow-x:auto;margin:0 -6px}
+.adm-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.adm-table th{text-align:left;font-weight:400;font-size:11px;color:var(--text-3);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.adm-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:0}
+.adm-table tbody tr[data-go]{cursor:pointer}
+.adm-table tbody tr[data-go]:hover td{background:rgba(255,255,255,.03)}
+.adm-table .r{text-align:right}
+.adm-table .nowrap{white-space:nowrap}
+.adm-mono{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--text-2);word-break:break-all}
+.adm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.adm-toolbar .input{height:40px;max-width:320px}
+.adm-toolbar select.input{max-width:200px}
+.adm-kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:13px}
+.adm-kv dt{color:var(--text-3)}
+.adm-kv dd{margin:0;min-width:0;word-break:break-word}
+.adm-panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.adm-panel-title h3{font-size:15px;font-weight:500}
+.adm-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6)}
+.adm-modal[hidden]{display:none}
+.adm-modal-box{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--s1)}
+.adm-login{max-width:400px;margin:8vh auto 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.adm-details{white-space:pre-wrap;word-break:break-word;font-size:11.5px;color:var(--text-2);margin:0}
+/* Side-by-side panels and stat tiles: the kit spaces stacked panels with .panel+.panel{margin-top},
+   which inside a grid pushes every tile after the first down. The grid gap already spaces them (L38). */
+.grid>.panel+.panel{margin-top:0}
+.adm-logo{width:30px;height:30px;border-radius:50%;flex:none;display:block}
+.adm-table tbody tr[data-go]:focus-visible{outline:2px solid var(--lime-400);outline-offset:-2px}
+.adm-table tbody tr[data-go]:focus-visible td{background:rgba(255,255,255,.03)}
+/* Navigation (M26): every tab stays reachable. Below 1500px the tabs get their own full-width row
+   (10 tabs need ~850px; at 1280px the row has 1232px) and wrap instead of scrolling out of sight. */
+#top #who{margin-left:auto}
+@media (max-width:1500px){
+  #top{flex-wrap:wrap;row-gap:8px}
+  #top .kit-nav{order:3;flex-basis:100%;flex-wrap:wrap;overflow:visible;row-gap:4px}
+}
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-cols{grid-template-columns:1fr}}
+@media (max-width:520px){.kit{padding:16px 16px 80px}.kit-top{flex-wrap:wrap;padding:10px 16px;gap:10px;position:static}.kit-nav{order:3;flex-basis:100%}.adm-kv{grid-template-columns:1fr}.adm-kv dt{margin-top:6px}}

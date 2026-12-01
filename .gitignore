@@ -1,0 +1,9 @@
+node_modules/
+data/
+*.sqlite*
+
+# local tool data and settings; never commit
+.claude/data/
+.claude/settings.local.json
+.env
+.env.*

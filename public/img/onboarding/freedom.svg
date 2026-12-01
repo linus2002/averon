@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="Phone showing the Averon app next to a panel listing send money, pay bills, scan QR Ph and grow savings">
+  <!-- Averon onboarding art 2 · colors from the LUX kit tokens -->
+  <defs>
+    <linearGradient id="o2-lime" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#dcff7a"/><stop offset=".45" stop-color="#b5ef3f"/><stop offset="1" stop-color="#6fcb24"/></linearGradient>
+    <linearGradient id="o2-card" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#1d201e"/><stop offset="1" stop-color="#121413"/></linearGradient>
+    <linearGradient id="o2-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".13"/><stop offset="1" stop-color="#ffffff" stop-opacity=".03"/></linearGradient>
+    <linearGradient id="o2-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></linearGradient>
+    <radialGradient id="o2-glow"><stop offset="0" stop-color="#9ae52b" stop-opacity=".32"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o2-floor"><stop offset="0" stop-color="#9ae52b" stop-opacity=".35"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1.5">
+    <circle cx="290" cy="20" r="36"/><circle cx="290" cy="20" r="66"/><circle cx="290" cy="20" r="96"/><circle cx="290" cy="20" r="126"/>
+  </g>
+  <circle cx="120" cy="140" r="130" fill="url(#o2-glow)"/>
+  <ellipse cx="112" cy="268" rx="80" ry="8" fill="url(#o2-floor)"/>
+
+  <!-- phone -->
+  <g transform="rotate(-7 104 140)">
+    <rect x="42" y="14" width="124" height="246" rx="24" fill="#060706" stroke="#2b302c" stroke-width="5"/>
+    <rect x="86" y="22" width="36" height="9" rx="4.5" fill="#000"/>
+    <circle cx="60" cy="46" r="7" fill="url(#o2-lime)"/>
+    <text x="71" y="44" font-family="Poppins, system-ui, sans-serif" font-size="6.5" font-weight="500" fill="#f3f6f2">Hello, Linus!</text>
+    <text x="71" y="52" font-family="Poppins, system-ui, sans-serif" font-size="4.8" fill="#6b736d">Welcome back</text>
+    <rect x="52" y="62" width="104" height="58" rx="12" fill="#111312" stroke="#ffffff" stroke-opacity=".07"/>
+    <rect x="56" y="66" width="96" height="32" rx="9" fill="url(#o2-card)" stroke="#ffffff" stroke-opacity=".07"/>
+    <text x="62" y="76" font-family="Poppins, system-ui, sans-serif" font-size="4.8" fill="#a2aaa4">Total balance</text>
+    <text x="62" y="90" font-family="Poppins, system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#f3f6f2">₱175,850<tspan fill="#6b736d">.11</tspan></text>
+    <g fill="#181b19" stroke="#ffffff" stroke-opacity=".07"><rect x="56" y="101" width="30" height="15" rx="5"/><rect x="89" y="101" width="30" height="15" rx="5"/><rect x="122" y="101" width="30" height="15" rx="5"/></g>
+    <g fill="#e8ebe7"><rect x="66" y="104" width="10" height="7" rx="2"/><rect x="99" y="104" width="10" height="7" rx="2"/><rect x="132" y="104" width="10" height="7" rx="2"/></g>
+    <rect x="52" y="126" width="104" height="26" rx="10" fill="url(#o2-lime)"/>
+    <circle cx="65" cy="139" r="7" fill="#0b0d0c"/>
+    <path d="M65 135.3c.3 2.1 1.1 2.9 3.2 3.2-2.1.3-2.9 1.1-3.2 3.2-.3-2.1-1.1-2.9-3.2-3.2 2.1-.3 2.9-1.1 3.2-3.2z" fill="#fff"/>
+    <text x="76" y="137" font-family="Poppins, system-ui, sans-serif" font-size="5.6" font-weight="500" fill="#0b0d0c">AI insight</text>
+    <text x="76" y="144" font-family="Poppins, system-ui, sans-serif" font-size="4.3" fill="#0b0d0c" fill-opacity=".7">Evaluate your spending</text>
+    <rect x="48" y="158" width="112" height="98" rx="14" fill="#111312"/>
+    <g>
+      <rect x="54" y="168" width="100" height="22" rx="7" fill="#181b19"/><rect x="58" y="172" width="14" height="14" rx="4.5" fill="#212522"/><rect x="76" y="175" width="34" height="4" rx="2" fill="#f3f6f2" fill-opacity=".8"/><rect x="76" y="182" width="22" height="3" rx="1.5" fill="#6b736d"/><rect x="128" y="176" width="22" height="4" rx="2" fill="#4ade6b"/>
+      <rect x="54" y="194" width="100" height="22" rx="7" fill="#181b19"/><rect x="58" y="198" width="14" height="14" rx="4.5" fill="#212522"/><rect x="76" y="201" width="28" height="4" rx="2" fill="#f3f6f2" fill-opacity=".8"/><rect x="76" y="208" width="20" height="3" rx="1.5" fill="#6b736d"/><rect x="128" y="202" width="22" height="4" rx="2" fill="#ff7070"/>
+      <rect x="54" y="220" width="100" height="22" rx="7" fill="#181b19"/><rect x="58" y="224" width="14" height="14" rx="4.5" fill="#212522"/><rect x="76" y="227" width="38" height="4" rx="2" fill="#f3f6f2" fill-opacity=".8"/><rect x="76" y="234" width="18" height="3" rx="1.5" fill="#6b736d"/><rect x="128" y="228" width="22" height="4" rx="2" fill="#4ade6b"/>
+    </g>
+    <g stroke="#b8f03c" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M62 176.5h6M65 174v5"/></g>
+  </g>
+
+  <!-- glass features panel -->
+  <g>
+    <rect x="150" y="62" width="156" height="166" rx="20" fill="#111312" fill-opacity=".82"/>
+    <rect x="150" y="62" width="156" height="166" rx="20" fill="url(#o2-glass)" stroke="url(#o2-edge)" stroke-width="1.2"/>
+    <text x="166" y="88" font-family="Poppins, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f3f6f2">All your money,</text>
+    <text x="166" y="103" font-family="Poppins, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#b8f03c">one app</text>
+    <g font-family="Poppins, system-ui, sans-serif" font-size="9.5" fill="#f3f6f2">
+      <rect x="166" y="116" width="18" height="18" rx="6" fill="#b8f03c" fill-opacity=".14"/><text x="192" y="128.5">Send money</text>
+      <rect x="166" y="142" width="18" height="18" rx="6" fill="#b8f03c" fill-opacity=".14"/><text x="192" y="154.5">Pay bills</text>
+      <rect x="166" y="168" width="18" height="18" rx="6" fill="#b8f03c" fill-opacity=".14"/><text x="192" y="180.5">Scan QR Ph</text>
+      <rect x="166" y="194" width="18" height="18" rx="6" fill="#b8f03c" fill-opacity=".14"/><text x="192" y="206.5">Grow savings</text>
+    </g>
+    <g fill="none" stroke="#b8f03c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m170.5 125.5 3 3 6-6.5"/><path d="m170.5 151.5 3 3 6-6.5"/><path d="m170.5 177.5 3 3 6-6.5"/><path d="m170.5 203.5 3 3 6-6.5"/>
+    </g>
+  </g>
+  <path d="M296 246v10M291 251h10M24 70v8M20 74h8" stroke="#b8f03c" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="300" cy="40" r="3.5" fill="#d0fb6c" fill-opacity=".7"/>
+</svg>

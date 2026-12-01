@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "bank", "runtimeExecutable": "node", "runtimeArgs": ["server/index.js", "--sandbox"], "port": 4300 }
+  ]
+}

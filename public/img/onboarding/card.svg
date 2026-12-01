@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" role="img" aria-label="Two floating Averon debit cards, one lime and one charcoal">
+  <!-- Averon onboarding art 3 · colors from the LUX kit tokens -->
+  <defs>
+    <linearGradient id="o3-lime" x1="0" y1="0" x2="1" y2=".45"><stop offset="0" stop-color="#dcff7a"/><stop offset=".45" stop-color="#b5ef3f"/><stop offset="1" stop-color="#6fcb24"/></linearGradient>
+    <linearGradient id="o3-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f2b"/><stop offset="1" stop-color="#121413"/></linearGradient>
+    <radialGradient id="o3-glow"><stop offset="0" stop-color="#9ae52b" stop-opacity=".34"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o3-floor"><stop offset="0" stop-color="#9ae52b" stop-opacity=".35"/><stop offset="1" stop-color="#9ae52b" stop-opacity="0"/></radialGradient>
+    <clipPath id="o3-c1"><rect x="0" y="0" width="200" height="124" rx="16"/></clipPath>
+    <clipPath id="o3-c2"><rect x="0" y="0" width="200" height="124" rx="16"/></clipPath>
+  </defs>
+  <circle cx="160" cy="140" r="138" fill="url(#o3-glow)"/>
+  <ellipse cx="160" cy="262" rx="104" ry="10" fill="url(#o3-floor)"/>
+
+  <!-- back card: charcoal (kit .bank-card.dark) -->
+  <g transform="translate(54 120) rotate(-13)">
+    <rect width="200" height="124" rx="16" fill="url(#o3-dark)" stroke="#ffffff" stroke-opacity=".1"/>
+    <g clip-path="url(#o3-c2)" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1.3"><circle cx="40" cy="120" r="34"/><circle cx="40" cy="120" r="56"/><circle cx="40" cy="120" r="78"/><circle cx="40" cy="120" r="100"/></g>
+    <path d="M160 0v124" stroke="#ffffff" stroke-opacity=".1" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="16" y="26" font-family="Poppins, system-ui, sans-serif" font-size="14" font-weight="600" font-style="italic" fill="#f3f6f2">Averon <tspan font-size="8" font-style="normal" font-weight="400" fill="#6b736d">virtual</tspan></text>
+    <text x="16" y="82" font-family="Poppins, system-ui, sans-serif" font-size="10" letter-spacing="1.5" fill="#a2aaa4">4000 1100 6634 2210</text>
+    <text x="16" y="104" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#6b736d">Linus Aurin</text>
+    <text x="120" y="104" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#6b736d">11/30</text>
+    <rect x="170" y="88" width="20" height="16" rx="4" fill="#ffffff" fill-opacity=".08"/>
+    <g fill="none" stroke="#f3f6f2" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M174 20a5 5 0 0 1 0 7"/><path d="M178 16a10 10 0 0 1 0 15"/><path d="M182 12a15 15 0 0 1 0 23"/></g>
+  </g>
+
+  <!-- front card: lime hero (kit .bank-card) -->
+  <g transform="translate(86 48) rotate(9)">
+    <rect width="200" height="124" rx="16" fill="url(#o3-lime)"/>
+    <g clip-path="url(#o3-c1)" fill="none" stroke="#0b0d0c" stroke-opacity=".08" stroke-width="1.3"><circle cx="150" cy="124" r="34"/><circle cx="150" cy="124" r="56"/><circle cx="150" cy="124" r="78"/><circle cx="150" cy="124" r="100"/></g>
+    <rect x="160" y="0" width="40" height="124" fill="#000" fill-opacity=".07" clip-path="url(#o3-c1)"/>
+    <path d="M160 0v124" stroke="#0b0d0c" stroke-opacity=".14" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="16" y="26" font-family="Poppins, system-ui, sans-serif" font-size="15" font-weight="600" font-style="italic" fill="#0b0d0c">Averon</text>
+    <text x="16" y="52" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#0b0d0c" fill-opacity=".7">Balance</text>
+    <text x="16" y="68" font-family="Poppins, system-ui, sans-serif" font-size="14" font-weight="500" fill="#0b0d0c">₱175,850.11</text>
+    <text x="16" y="92" font-family="Poppins, system-ui, sans-serif" font-size="10" letter-spacing="1.5" fill="#0b0d0c" fill-opacity=".75">4000 1100 •••• 7984</text>
+    <text x="16" y="110" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#0b0d0c" fill-opacity=".7">Linus Aurin</text>
+    <text x="120" y="110" font-family="Poppins, system-ui, sans-serif" font-size="7.5" fill="#0b0d0c" fill-opacity=".7">11/30</text>
+    <rect x="170" y="90" width="20" height="16" rx="4" fill="#0b0d0c" fill-opacity=".1" stroke="#0b0d0c" stroke-opacity=".16"/>
+    <path d="M176 90v16M184 90v16M170 96h20M170 100h20" stroke="#0b0d0c" stroke-opacity=".18"/>
+    <g fill="none" stroke="#0b0d0c" stroke-width="1.6" stroke-linecap="round" opacity=".75"><path d="M174 18a5 5 0 0 1 0 7"/><path d="M178 14a10 10 0 0 1 0 15"/><path d="M182 10a15 15 0 0 1 0 23"/></g>
+  </g>
+
+  <path d="M40 46v10M35 51h10M290 196v8M286 200h8" stroke="#b8f03c" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="276" cy="36" r="4" fill="#d0fb6c" fill-opacity=".7"/><circle cx="32" cy="226" r="3" fill="#ffffff" fill-opacity=".4"/>
+</svg>
